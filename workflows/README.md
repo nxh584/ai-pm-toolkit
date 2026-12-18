@@ -21,4 +21,4 @@ Use a workflow when you want structure for the full arc of a task, not just one 
 
 Each workflow file is a self-contained guide. You can read it start-to-finish before a session to understand the full shape of the work, or keep it open alongside your agent conversation and follow it step by step as you go.
 
-Most workflows reference specific prompts, templates, and commands from the toolkit. Everything you need is linked in the workflow file itself.
+Most workflows reference specific skills, prompts and templates from the toolkit. Everything you need is linked in the workflow file itself.

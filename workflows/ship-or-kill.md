@@ -16,7 +16,7 @@ When an AI agent or engineer has completed a build/prototype, and you are feelin
 ## Step 1: Force a Rigid Evaluation (15 min)
 *Bypass your own bias.*
 1. Do not ask yourself "Is it good enough?"
-2. Open your IDE or chat window. Paste the test results or prototype code, invoke the `@skills/evaluation.md` skill, and run the **[`prompts/evaluation/ship-or-kill.md`](../prompts/evaluation/ship-or-kill.md)** prompt.
+2. Open your AI tool. Share the test results or prototype, then either ask for a ship-or-kill decision (the [`ship-or-kill`](../skills/ship-or-kill/SKILL.md) skill handles it) or run the **[`prompts/evaluation/ship-or-kill.md`](../prompts/evaluation/ship-or-kill.md)** prompt.
 3. Force the agent to categorically choose: Ship, Iterate, or Kill based *only* on the definition of success in your context docs.
 
 ## Step 2: Handle the "Iterate" Trap (10 min)
