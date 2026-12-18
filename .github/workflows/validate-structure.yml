@@ -41,13 +41,6 @@ jobs:
               '## What to do with the output',
               '## Common failure modes'
             ],
-            skills: [
-              '## What this skill does',
-              '## When to load this skill',
-              '## Instructions for the agent',
-              '## Output format',
-              '## Quality checks'
-            ],
             workflows: [
               '## What this is',
               '## When to use it',
@@ -58,6 +51,68 @@ jobs:
           };
 
           const placeholders = ['TODO', 'FIXME', '[PLACEHOLDER]'];
+
+          // Skills follow the open Agent Skills format: skills/<name>/SKILL.md with
+          // YAML frontmatter. Claude and Codex both read only the name and description
+          // up front, so the description is what decides when a skill gets used.
+          const SKILL_FILE = /^skills\/([a-z0-9]+(?:-[a-z0-9]+)*)\/SKILL\.md$/;
+          const MAX_DESCRIPTION = 1024;
+
+          function parseFrontmatter(text) {
+            const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+            if (!match) return null;
+            const fields = {};
+            let current = null;
+            for (const raw of match[1].split(/\r?\n/)) {
+              const kv = raw.match(/^([A-Za-z_-]+):\s*(.*)$/);
+              if (kv) {
+                current = kv[1];
+                fields[current] = kv[2].replace(/^["']|["']$/g, '').trim();
+              } else if (current && /^\s+\S/.test(raw)) {
+                fields[current] = `${fields[current]} ${raw.trim()}`.trim();
+              }
+            }
+            return fields;
+          }
+
+          function checkSkill(file, text) {
+            const match = file.match(SKILL_FILE);
+            if (!match) {
+              if (file === 'skills/README.md') return;
+              if (/^skills\/[^/]+\.md$/.test(file)) {
+                errors.push(`${file}: skills live in their own folder. Move this to \`skills/<name>/SKILL.md\`.`);
+              }
+              // Supporting files inside a skill folder (references, examples) are allowed.
+              return;
+            }
+            const folder = match[1];
+            const fm = parseFrontmatter(text);
+            if (!fm) {
+              errors.push(`${file}: must start with YAML frontmatter containing \`name\` and \`description\`.`);
+              return;
+            }
+            if (!fm.name) errors.push(`${file}: frontmatter is missing \`name\`.`);
+            else if (fm.name !== folder) errors.push(`${file}: frontmatter name \`${fm.name}\` must match the folder name \`${folder}\`.`);
+            if (!fm.description) errors.push(`${file}: frontmatter is missing \`description\`.`);
+            else if (fm.description.length > MAX_DESCRIPTION) errors.push(`${file}: description is ${fm.description.length} characters; keep it under ${MAX_DESCRIPTION}.`);
+          }
+
+          // Newer models over-apply emphatic absolutes, so flag them for review.
+          // Warnings only: some uses are legitimate.
+          const EMPHASIS = [
+            { re: /\b(ALWAYS|NEVER|MUST|IMPORTANT|CRITICAL)\b/g, why: 'all-caps emphasis' },
+            { re: /you failed/gi, why: 'pass/fail framing ("you failed")' }
+          ];
+          const WORDING_ROOTS = ['prompts/', 'skills/', 'agent-setup/', 'toolkit/'];
+
+          function checkWording(file, text) {
+            for (const { re, why } of EMPHASIS) {
+              const hits = text.match(re);
+              if (hits) {
+                warnings.push(`${file}: ${hits.length} instance(s) of ${why}. Prefer a plain sentence with the reason. See CONTRIBUTING.md.`);
+              }
+            }
+          }
           const errors = [];
           const warnings = [];
 
@@ -115,6 +170,18 @@ jobs:
               }
             }
 
+            if (file.startsWith('skills/')) {
+              checkSkill(file, text);
+            }
+          }
+
+          const wordingFiles = changed
+            .map((f) => f.file)
+            .filter((file) => WORDING_ROOTS.some((root) => file.startsWith(root)))
+            .filter((file) => file.endsWith('.md'))
+            .filter((file) => fs.existsSync(file) && fs.statSync(file).isFile());
+          for (const file of wordingFiles) {
+            checkWording(file, fs.readFileSync(file, 'utf8'));
           }
 
           for (const file of relevantAddedFiles) {
@@ -122,12 +189,6 @@ jobs:
 
             if (file.startsWith('prompts/')) {
               for (const heading of requiredHeadings.prompts) {
-                if (!text.includes(heading)) {
-                  errors.push(`${file}: missing required heading \`${heading}\`.`);
-                }
-              }
-            } else if (file.startsWith('skills/')) {
-              for (const heading of requiredHeadings.skills) {
                 if (!text.includes(heading)) {
                   errors.push(`${file}: missing required heading \`${heading}\`.`);
                 }

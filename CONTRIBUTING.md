@@ -75,16 +75,29 @@ Also include a clear H1 title at the top:
 
 ### Skill file format
 
-Required headings:
+Skills use the open [Agent Skills](https://agentskills.io) format, so the same folder works in Claude (claude.ai, the desktop app and Claude Code) and in OpenAI's Codex and ChatGPT.
 
-1. `## What this skill does`
-2. `## When to load this skill`
-3. `## Instructions for the agent`
-4. `## Output format`
-5. `## Quality checks`
+Each skill is a folder with a `SKILL.md` inside it:
 
-Also include a clear H1 title at the top:
-- `# Skill: <Skill Name>`
+```
+skills/
+  your-skill-name/
+    SKILL.md          # required
+    references/       # optional supporting files
+```
+
+`SKILL.md` must start with YAML frontmatter:
+
+```markdown
+---
+name: your-skill-name
+description: What the skill does and when to use it, in one or two sentences.
+---
+```
+
+- `name` must match the folder name: lower case letters, numbers and hyphens.
+- `description` must be under 1,024 characters. The agent reads only the name and description until it decides to use the skill, so say plainly when it applies.
+- The body is free-form. Most toolkit skills use `## Goal`, `## How to work`, `## What to produce` and `## When to stop`, but CI does not require them.
 
 ### Workflow file format
 
@@ -99,6 +112,17 @@ Required headings:
 
 Also include a clear H1 title at the top:
 - `# <Workflow Name> Workflow`
+
+## How to write instructions for current models
+
+Current Claude and GPT models follow instructions closely and run for long stretches without reminders. Wording that helped older models now tends to backfire. When you write a prompt or skill:
+
+- Write rules as plain sentences. Words like ALWAYS, NEVER and MUST in capitals, or "if you do X, you failed", get applied too broadly. CI flags them as warnings.
+- Give the reason for each rule. "Ask about constraints first, because rework on a prototype costs more than a question" tells the agent when the rule does not apply.
+- Describe the goal and what done looks like, not every step. Keep exact wording only where the output format genuinely matters.
+- Ask for confirmation once, at the point where a wrong guess would be expensive, rather than at every step.
+- Leave out "think hard" or "be thorough". Effort is a setting in the tool, not something to ask for in text.
+- If you add a fix for something an agent got wrong, check it still happens on the current model first.
 
 ## Review criteria
 
