@@ -1,0 +1,12 @@
+# Changes to these paths need a review from the maintainer.
+# They control how agents behave for everyone who installs the toolkit,
+# or how contributions are checked. Requires branch protection with
+# "Require review from Code Owners" turned on.
+
+/.github/            @nxh584
+/skills/             @nxh584
+/agent-setup/        @nxh584
+/mcp-server/         @nxh584
+/cli/                @nxh584
+/SETUP.md            @nxh584
+/MY-TOOLKIT.md       @nxh584
