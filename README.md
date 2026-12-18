@@ -67,7 +67,7 @@ That is it. You have just turned your AI tool into a structured product thinking
 
 ## What's in this toolkit
 
-Everything here is a plain text file. Use what you need and ignore the rest.
+Most resources are plain-text documents. The optional CLI and local MCP server have runtime dependencies. Use the parts that fit your task. See [compatibility and safe use](COMPATIBILITY.md).
 
 ```text
 ai-pm-toolkit/
@@ -143,4 +143,4 @@ The optional [MCP server](mcp-server/) connects Claude Code, the Claude desktop 
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for scope, formats and the review process.
+The toolkit is distributed under the [MIT licence](LICENSE). Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for scope, formats and the review process.

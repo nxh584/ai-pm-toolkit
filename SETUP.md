@@ -18,6 +18,9 @@ This setup can be run again at any time to add or change parts. Treat each run a
 - Check each part works before moving on, so problems surface while you are both still looking at them.
 - Work out what you can do directly. In Claude Code or Codex you can usually create files yourself. In claude.ai or ChatGPT, you may be able to create downloadable files; if you cannot, give the PM the content to copy and exact instructions. Adapt quietly rather than explaining the mechanics.
 
+- Use an approved AI environment. Ask for only the minimum relevant context; use synthetic or anonymised examples when appropriate. Do not include secrets or unnecessary customer or employee information.
+- If a tool cannot create files or configure settings, give clear steps and mark the component as pending until the PM confirms it works. Respect existing project instructions and avoid duplicating them on repeated setup runs.
+
 All toolkit files can be fetched from `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/`. That address is written as `{RAW}` below.
 
 ---
@@ -215,7 +218,7 @@ If the command is not found, use the full path that the setup script printed.
 
 ## Phase 3: Create MY-TOOLKIT.md
 
-When the chosen parts are set up, create a personalised `MY-TOOLKIT.md` from the template at `{RAW}MY-TOOLKIT.md`. Replace every bracketed placeholder with real details from this conversation, and remove any line that does not apply to them.
+When the chosen parts have been set up and checked, create a personalised `MY-TOOLKIT.md` from the template at `{RAW}MY-TOOLKIT.md`. Replace every bracketed placeholder with real details from this conversation, and remove any line that does not apply to them.
 
 Save it in their project folder if you can write files. Otherwise give it to them as a download or a copyable block, and suggest they add it to their Claude or ChatGPT project if they made one.
 

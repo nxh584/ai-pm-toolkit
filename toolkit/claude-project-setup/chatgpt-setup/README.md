@@ -36,6 +36,8 @@ Write like a sharp colleague: clear, direct and without jargon unless I use it f
 
 ## Step 3: Add your context
 
+Use approved files only. Remove unnecessary personal information and refresh the documents when the underlying facts change.
+
 Fill in [user-context.md](../../../context-docs/user-context.md) and [product-context.md](../../../context-docs/product-context.md) with real details about your users, product and constraints. Then add both files to the project.
 
 If you ran the guided setup, add the `my-context.md` it created instead.

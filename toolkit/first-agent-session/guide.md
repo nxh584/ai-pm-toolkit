@@ -36,7 +36,7 @@ A few honest sentences under each heading is plenty. Save the file.
 
 In Claude Code or Codex, choose to open a folder or start a new project, and select the `starter-project` folder.
 
-The app may ask whether you trust the folder or allow it to edit files. Say yes for this folder: it only contains your starter files.
+The app may ask whether you trust the folder or allow it to edit files. Inspect the folder first and grant only the permissions needed for your test. Use synthetic data and an isolated workspace; review proposed changes before approving them.
 
 ## Step 5: Start the session
 
