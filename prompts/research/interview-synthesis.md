@@ -5,16 +5,16 @@ Use this when you have a messy transcript from a user interview, a batch of unor
 
 ## What to feed it
 - The raw, unedited transcript or notes.
-- `@skills/user-research.md` to ensure the agent doesn't sanitise the data.
+- The [`user-research`](../../skills/user-research/SKILL.md) skill, if you have it installed.
 
 ## The Prompt
 
 ```markdown
 Read the attached raw interview transcript/notes.
 
-Your task is to synthesise this raw data into structured insights without losing the actual voice of the user. Do not sanitise their language. Keep the sharp edges.
+Your task is to synthesise this raw data into structured insights without losing the actual voice of the user. Keep their language, sharp edges included, because the exact words are what make research persuasive.
 
-Format your output EXACTLY according to the `templates/user-research-synthesis.md` structure:
+Use the structure from `templates/user-research-synthesis.md`:
 1. **Raw Observations**: Extract the 3-5 most potent, unvarnished quotes. Give preference to quotes that express high emotion or clear workarounds.
 2. **Patterns**: What underlying themes connect these quotes?
 3. **Surprises**: What in this data contradicts standard assumptions we might have about how users behave?
