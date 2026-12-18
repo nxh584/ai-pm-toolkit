@@ -1,62 +1,91 @@
 # MCP Server
 
-The AI PM Toolkit MCP server exposes the toolkit as callable tools inside MCP-compatible clients. Its headline feature is `build_session`: one call that assembles a complete, context-rich session opener from your skills, context docs, and a chosen prompt.
+The AI PM Toolkit MCP server makes the toolkit available as tools inside Claude and OpenAI's agent apps. Your agent can look up the right skill or prompt, read your context docs from your project folder, and assemble a complete session brief in one call.
 
----
-
-## Not using MCP yet?
-
-No problem. The [`commands/`](../commands/) directory provides manual equivalents of every tool this server offers. Specifically, [`/build-session`](../commands/build-session.md) is the manual version of `build_session`. Start there and add the MCP server later when you want automated context injection.
+The server runs on your own computer, so it is for technical users for now. If you would rather not run anything locally, install the [skills](../skills/) directly: they give you most of the same benefit.
 
 ---
 
 ## What it does
 
-The server exposes five tools:
-
 | Tool | What it does |
 |---|---|
-| `build_session` | Assembles a skill, context docs, and a prompt into one ready-to-run session opener |
-| `list_toolkit` | Lists available prompts, skills, workflows, and templates with one-line descriptions |
-| `get_prompt` | Loads a specific prompt file by category and name |
-| `get_skill` | Loads a specific skill as behavioural instructions for the current session |
-| `get_context` | Loads `user`, `product`, or `project` context docs from your project directory |
+| `list_toolkit` | Lists the toolkit's prompts, skills, workflows and templates with a one-line description of each |
+| `get_skill` | Loads a skill, for tools where the skills are not installed |
+| `get_prompt` | Loads a specific prompt by category and name |
+| `get_context` | Reads your context doc (`my`, `user`, `product` or `project`) from your project folder |
+| `build_session` | Combines a skill, your context docs and a prompt into one session brief |
+
+Each tool's description tells the agent when to use it, so you do not need to explain the tools in your `AGENTS.md` or `CLAUDE.md`.
 
 ---
 
-## Prerequisites
+## Works with
 
-- Python 3.10 or above
-- An MCP-compatible client (Claude Code or Cursor with MCP support)
-- `uv` is recommended for installation (faster and simpler), but standard `pip` works too
+- **Claude Code**, in the terminal or the Claude desktop app
+- **The Claude desktop app** (chat)
+- **Codex**, in its app, the terminal or an editor extension
+- **The ChatGPT desktop app**, which shares Codex's MCP settings
+
+claude.ai in the browser can only connect to MCP servers hosted on the internet, so it cannot use this local server.
 
 ---
 
-## Installation
+## Install
 
-### With `uv` (recommended)
+You need Python 3.10 or later.
+
+The quickest route is the setup script, which installs the server, checks it runs, and prints the exact commands for your tools:
 
 ```bash
 cd mcp-server
-uv pip install -e .
+./scripts/setup.sh
 ```
 
-### With `pip`
+Or install it yourself, with `uv` (recommended) or `pip`:
 
 ```bash
 cd mcp-server
-pip install -e .
+uv pip install -e .     # or: pip install -e .
 ```
+
+This adds a command called `ai-pm-toolkit-mcp`. Check it works:
+
+```bash
+ai-pm-toolkit-mcp --help
+```
+
+If you installed into a virtual environment, use the full path to the command in the steps below, for example `/path/to/mcp-server/.venv/bin/ai-pm-toolkit-mcp`. Run `which ai-pm-toolkit-mcp` (macOS and Linux) or `where ai-pm-toolkit-mcp` (Windows) to find it.
 
 ---
 
-## Connecting to Claude Code
+## Connect it
 
-1. Install the server as above.
-2. Open your Claude Code MCP config file:
-   - **macOS / Linux:** `~/.claude/claude_desktop_config.json`
-   - **Windows:** `%APPDATA%\Claude\claude_desktop_config.json`
-3. Add the server entry:
+### Claude Code
+
+```bash
+claude mcp add --scope user ai-pm-toolkit -- ai-pm-toolkit-mcp
+```
+
+`--scope user` makes the server available in every project. Leave it out to add it to the current project only. Run `/mcp` inside Claude Code to check it is connected.
+
+### Codex and the ChatGPT desktop app
+
+```bash
+codex mcp add ai-pm-toolkit -- ai-pm-toolkit-mcp
+```
+
+This writes the server to `~/.codex/config.toml`, which Codex and the ChatGPT desktop app both read. To edit the file by hand instead:
+
+```toml
+[mcp_servers.ai-pm-toolkit]
+command = "ai-pm-toolkit-mcp"
+```
+
+### Claude desktop app
+
+1. Open **Settings**, then **Developer**, then **Edit Config**. This opens `claude_desktop_config.json`.
+2. Add the server:
 
 ```json
 {
@@ -68,115 +97,42 @@ pip install -e .
 }
 ```
 
-4. Restart Claude Code.
-
-Because the server is installed as a package script, no absolute path is needed. If your client can't find the command (for example, because it's installed in a virtual environment), use the full path instead:
-
-```json
-{
-  "mcpServers": {
-    "ai-pm-toolkit": {
-      "command": "/absolute/path/to/mcp-server/.venv/bin/ai-pm-toolkit-mcp"
-    }
-  }
-}
-```
+3. Save the file and restart the app.
 
 ---
 
-## Connecting to Cursor
+## Try it
 
-1. Open Cursor settings and find the MCP servers section.
-2. Add a server named `ai-pm-toolkit` with the same config as above.
-3. Save and restart Cursor.
+Ask your agent:
 
----
+> List what the AI PM Toolkit offers.
 
-## Tool reference
+It should call `list_toolkit` and show the skills, prompts, workflows and templates. Then try:
 
-| Tool | Key inputs |
-|---|---|
-| `build_session` | `skill`, `context_types`, `prompt_category`, `prompt_name`, `project_path` |
-| `list_toolkit` | `section` |
-| `get_prompt` | `category`, `name` |
-| `get_skill` | `name` |
-| `get_context` | `type`, `project_path` |
+> Read my context doc from /path/to/my/project and help me shape this problem: [your problem].
 
 ---
 
-## Example usage
+## Where it looks for context docs
 
-### Discover available prompts
+`get_context` checks these places in your project folder, in order:
 
-```json
-{
-  "tool": "list_toolkit",
-  "arguments": { "section": "prompts" }
-}
-```
+1. `context-docs/<type>-context.md`
+2. `<type>-context.md` in the project root
 
-### Load context and a skill before building
-
-```json
-{
-  "tool": "get_context",
-  "arguments": {
-    "type": "product",
-    "project_path": "/Users/you/projects/my-project"
-  }
-}
-```
-
-```json
-{
-  "tool": "get_skill",
-  "arguments": { "name": "prototyping" }
-}
-```
-
-### Build a complete session opener in one call
-
-```json
-{
-  "tool": "build_session",
-  "arguments": {
-    "skill": "problem-shaping",
-    "context_types": ["user", "product", "project"],
-    "prompt_category": "problem-shaping",
-    "prompt_name": "define-success",
-    "project_path": "/Users/you/projects/my-project"
-  }
-}
-```
-
-This returns a single ready-to-paste message that includes the skill instructions, all three context documents, and the prompt. Everything the agent needs to start working.
+`<type>` is `my`, `user`, `product` or `project`. The guided setup ([SETUP.md](../SETUP.md)) creates `my-context.md` in your project root. For the fuller user, product and project docs, start from the templates in [`context-docs/`](../context-docs/).
 
 ---
 
 ## Troubleshooting
 
-### `command not found: ai-pm-toolkit-mcp`
+**`command not found: ai-pm-toolkit-mcp`**
+The server is not installed in the Python environment your tool is using. Reinstall it, or use the full path to the command when connecting it.
 
-The package isn't installed in the environment your client is using, or that environment isn't active.
+**The server does not appear in my tool**
+- Claude Code: run `claude mcp list` and `/mcp` to see its status.
+- Codex: run `codex mcp list`, and check `~/.codex/config.toml` uses `mcp_servers` with an underscore.
+- Claude desktop app: check the JSON is valid (a trailing comma will stop it loading) and restart the app.
 
-**Fix:**
-- Reinstall from `mcp-server/` with `uv pip install -e .` or `pip install -e .`
-- If using a virtual environment, activate it before installing
-- Or set `command` to the full absolute path of the binary in your venv
-
-### Context docs not found
-
-The server looks for context docs at:
-- `<project_path>/context-docs/user-context.md`
-- `<project_path>/context-docs/product-context.md`
-- `<project_path>/context-docs/project-context.md`
-
-If they're missing, copy the templates from the toolkit's [`context-docs/`](../context-docs/) directory into your project and fill them in.
-
-### Server not appearing in Claude Code
-
-- Double-check the config file path:
-  - macOS / Linux: `~/.claude/claude_desktop_config.json`
-  - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
-- Validate the JSON (a single trailing comma will break loading)
-- Restart Claude Code after saving any changes to the config
+**`ImportError` or the server exits straight away**
+The server supports version 1 of the MCP Python SDK. Reinstall with `pip install -e .` so the right version is used.
