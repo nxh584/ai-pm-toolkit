@@ -1,0 +1,77 @@
+name: Publish CLI to npm
+
+# Runs when you publish a GitHub release (for example v1.2.0).
+# The release tag pins the toolkit content that this CLI version reads,
+# so the tag must match the version in cli/package.json.
+#
+# Publishing uses npm trusted publishing: npm checks that the package was
+# built by this workflow in this repo, so no npm token is stored anywhere.
+# One-time setup is described in RELEASING.md.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+  id-token: write # lets npm verify this workflow (trusted publishing)
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cli
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Use an npm version that supports trusted publishing
+        run: npm install -g npm@latest
+
+      - name: Check the release tag matches cli/package.json
+        id: version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          VERSION="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Release tag is $TAG but cli/package.json says $VERSION. Create the release as v$VERSION, or bump the version in a PR first."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Check whether this version is already on npm
+        id: published
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          NAME="$(node -p "require('./package.json').name")"
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$NAME@$VERSION is already on npm, so publishing is skipped."
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Smoke test against this release's content
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node bin/ai-pm-toolkit.js list skills
+          node bin/ai-pm-toolkit.js get skills/problem-shaping > /dev/null
+
+      - name: Publish to npm
+        if: steps.published.outputs.already == 'false'
+        run: npm publish
