@@ -1,8 +1,29 @@
+import { readFileSync } from 'node:fs';
+
 const OWNER = 'nxh584';
 const REPO = 'ai-pm-toolkit';
-const BRANCH = 'main';
 
-const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}`;
+const { version: CLI_VERSION } = JSON.parse(
+  readFileSync(new URL('../../package.json', import.meta.url), 'utf8')
+);
+
+// Each CLI version reads the toolkit content released with it (git tag
+// v<version>), so a later change to the repo can never break an installed
+// copy. `--latest` (or AI_PM_TOOLKIT_REF=main) reads the newest content.
+let contentRef = process.env.AI_PM_TOOLKIT_REF || `v${CLI_VERSION}`;
+
+export function useLatestContent() {
+  contentRef = 'main';
+}
+
+export function getContentRef() {
+  return contentRef;
+}
+
+function rawBase() {
+  return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${contentRef}`;
+}
+
 const API_BASE = `https://api.github.com/repos/${OWNER}/${REPO}/contents`;
 
 function buildHeaders() {
@@ -77,12 +98,21 @@ async function parseResponse(response, context) {
         ? payload
         : `HTTP ${response.status}`;
 
+  if (response.status === 404 && contentRef !== 'main') {
+    throw new Error(
+      [
+        `Unable to ${context}. ${detail}`,
+        `This CLI reads toolkit content from release ${contentRef}. If the file is newer than that release, or the release does not exist yet, rerun with --latest.`
+      ].join('\n')
+    );
+  }
+
   throw new Error(`Unable to ${context}. ${detail}`);
 }
 
 export async function fetchFile(path) {
   const normalised = normalisePath(path);
-  const url = `${RAW_BASE}/${normalised}`;
+  const url = `${rawBase()}/${normalised}`;
 
   let response;
   try {
@@ -106,7 +136,7 @@ export async function fetchFile(path) {
 
 export async function fetchDirectory(path) {
   const dir = ensureDirectoryPath(path);
-  const url = `${API_BASE}/${dir}?ref=${BRANCH}`;
+  const url = `${API_BASE}/${dir}?ref=${encodeURIComponent(contentRef)}`;
 
   let response;
   try {
@@ -255,7 +285,6 @@ export async function fetchMarkdownDescription(path, section = 'generic') {
 export const REPO_META = {
   owner: OWNER,
   repo: REPO,
-  branch: BRANCH,
-  rawBase: RAW_BASE,
+  version: CLI_VERSION,
   apiBase: API_BASE
 };

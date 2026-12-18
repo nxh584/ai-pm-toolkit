@@ -1,6 +1,12 @@
 # CLI
 
-A lightweight command-line tool for discovering, fetching, and copying toolkit content without cloning the repository. It pulls files live from GitHub, so you always get the latest version.
+A lightweight command-line tool for discovering, fetching and copying toolkit content without cloning the repository.
+
+Each version of the CLI reads the toolkit content released with it, so it keeps working however the repository changes later. Add `--latest` to any command to read the newest content on `main` instead:
+
+```bash
+npx ai-pm-toolkit list skills --latest
+```
 
 You need Node.js installed, but you don't need to install the CLI itself. `npx` handles that automatically.
 

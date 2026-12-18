@@ -1,11 +1,25 @@
 {
   "name": "ai-pm-toolkit",
   "version": "1.1.0",
-  "description": "CLI for the AI PM Toolkit — discover and use PM prompts, skills, and workflows from your terminal",
+  "description": "CLI for the AI PM Toolkit: find and copy PM skills, prompts and workflows from your terminal",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nxh584/ai-pm-toolkit.git",
+    "directory": "cli"
+  },
+  "homepage": "https://github.com/nxh584/ai-pm-toolkit/tree/main/cli#readme",
+  "bugs": {
+    "url": "https://github.com/nxh584/ai-pm-toolkit/issues"
+  },
   "type": "module",
   "bin": {
     "ai-pm-toolkit": "./bin/ai-pm-toolkit.js"
   },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md"
+  ],
   "scripts": {
     "test": "node bin/ai-pm-toolkit.js list"
   },
@@ -25,5 +39,8 @@
     "llm",
     "toolkit"
   ],
-  "license": "MIT"
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
 }

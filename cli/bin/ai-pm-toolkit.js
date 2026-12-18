@@ -7,13 +7,20 @@ import { runCopy } from '../lib/commands/copy.js';
 import { runGet } from '../lib/commands/get.js';
 import { runList } from '../lib/commands/list.js';
 import { runSearch } from '../lib/commands/search.js';
+import { REPO_META, useLatestContent } from '../lib/utils/fetcher.js';
 
 const program = new Command();
 
 program
   .name('ai-pm-toolkit')
   .description('Discover and use AI PM Toolkit prompts, skills and workflows from your terminal.')
-  .version('1.1.0');
+  .version(REPO_META.version)
+  .option('--latest', "Use the newest toolkit content on main instead of this version's release")
+  .hook('preAction', (thisCommand) => {
+    if (thisCommand.opts().latest) {
+      useLatestContent();
+    }
+  });
 
 program
   .command('list')
