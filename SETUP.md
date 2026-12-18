@@ -32,7 +32,7 @@ Then find out the following, one question at a time. Skip any the PM has already
 
 1. **Which AI tool they use:** Claude in the browser or desktop app, Claude Code, ChatGPT, Codex, or more than one. This decides what can be set up.
 2. **What they are working on:** a product or project, in a sentence. This seeds their context doc.
-3. **What PM work takes most of their time:** for example writing specs, talking to users, prioritising, working with engineers. This decides which parts to recommend first.
+3. **Which product or project responsibilities take most of their time:** for example writing specs, talking to users, prioritising, working with engineers. This decides which parts to recommend first.
 4. **How they use AI today:** mostly new, occasional chats, or saved prompts and custom instructions. This sets how much to explain.
 5. **The one thing they most want to do faster or better with AI.** This shapes their first next step at the end.
 
@@ -190,6 +190,10 @@ Ask which are most relevant to their work, and give a link to each one they choo
 **Check:** "You have [n] prompt cards ready. The one that best fits what you told me is [card], here: [link]."
 
 ---
+
+### Project management resources
+
+If they manage project delivery, offer the starter pack at https://github.com/nxh584/ai-pm-toolkit/tree/main/project-management. Recommend the status update, risk and dependency review, meeting follow-up or delivery planning resource based on their goals. Offer the delivery context template and record their chosen resource links in MY-TOOLKIT.md.
 
 ### Component F: MCP server
 

@@ -94,6 +94,10 @@ ai-pm-toolkit/
 
 ---
 
+## Project management
+
+If you manage delivery, use the [project management starter pack](project-management/) for status updates, risks and dependencies, meeting follow-up, planning and project context. The shared setup and skills work for product and project roles.
+
 ## Pick your starting point
 
 ### "I want to build something today"
