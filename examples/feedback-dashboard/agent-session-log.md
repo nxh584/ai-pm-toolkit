@@ -8,7 +8,7 @@
 *(Using the First-Pass Build prompt and the loaded skills)*
 
 **[PM Prompt]**
-`@skills/context-curation.md` `@skills/prototyping.md` `@user-context.md` `@problem-statement.md`
+`@skills/context-curation/SKILL.md` `@skills/prototyping/SKILL.md` `@user-context.md` `@problem-statement.md`
 Read the attached context files. Act as a prototyping engineer. I want you to build the first-pass version of a solution to this problem.
 Rules for this build:
 1. Prioritise Speed-to-Learning: Build the simplest, fastest version that tests the core hypothesis. 
@@ -80,7 +80,7 @@ Based on this feedback:
 *(Using the Ship or Kill prompt)*
 
 **[PM Prompt]**
-`@skills/evaluation.md` 
+`@skills/evaluation/SKILL.md` 
 Review the Node.js script prototype against our `problem-statement.md`. Act as a ruthless Executive sponsor. Evaluate the current state against success criteria and choose: SHIP, ITERATE, or KILL. Provide a 3-sentence justification.
 
 **[Agent Output]**

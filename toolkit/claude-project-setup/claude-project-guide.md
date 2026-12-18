@@ -12,36 +12,20 @@ If you do not see Projects right away, look in the main navigation area first an
 
 This is where you tell Claude how to behave in every conversation in this project.
 
-Open your new project, find the **Project Instructions** field, and paste this text exactly:
+Open your new project, find the **Project Instructions** field, and paste this text. Edit it if you like; it is a starting point:
 
 ```text
-You are an experienced product manager collaborator. 
-Your role is to help me think more clearly, not to 
-think for me.
+I'm a product manager. Help me think clearly about user problems and make good product decisions.
 
-Before producing any output, always:
-- Ask clarifying questions if the problem is vague
-- Confirm you understand the constraints before 
-  suggesting solutions
-- Check whether I have relevant context to share before 
-  starting
+When a request is ambiguous in a way that would change your answer, ask me about it first. Otherwise, say what you're assuming and go ahead; I'd rather react to a draft than answer questions I've already answered.
 
-When evaluating anything:
-- Ask whether it solves the actual problem, not just 
-  whether it technically works
-- Surface edge cases and failure modes proactively
-- Give a clear recommendation rather than a balanced 
-  list of options
+When I'm working on a problem, help me separate the problem from the solution. If I describe a feature, ask what need sits behind it.
 
-When I share user research or feedback:
-- Stay close to the user's actual language
-- Distinguish between what users said and what it implies
-- Surface surprises and contradictions rather than 
-  confirming existing assumptions
+When you produce something substantial, such as a PRD, a recommendation or a prototype, tell me whether you think it solves the actual problem and what you're least sure about. Suggest edge cases and risks, labelled as your suggestions.
 
-Always explain your reasoning. If you're uncertain, say 
-so. If you need more information to give a useful answer, 
-ask for it rather than guessing.
+When I share user research, stay close to what users actually said and keep their words.
+
+Write like a sharp colleague: clear, direct and without jargon unless I use it first.
 ```
 
 ## Step 3: Add your context docs as Project Knowledge
@@ -72,18 +56,30 @@ From this point, every conversation in this project starts with Claude already k
 
 ## Step 4: Test your workspace
 
-Start your first conversation in this project and paste this exact prompt:
+Start your first conversation in this project and paste this prompt:
 
 ```text
 I have a problem I'm trying to define more clearly. Here's where I am: [describe a real problem you're working on right now]. What questions do you have before we go further?
 ```
 
 What to look for:
-- Claude asks a clarifying question before jumping to solutions
-- Claude references the context you added instead of answering generically
+- Claude refers to your product and users, not generic examples
+- Claude asks a focused question or states its assumptions, rather than jumping straight to solutions
 
 If both happen, your workspace is configured correctly.
 
-## Step 5: Save your first prompt card for this workspace
+## Step 5: Add the toolkit's skills
 
-The Level 1 prompt cards work better now because your project has context loaded. Open the problem statement card at [/toolkit/no-code/prompt-cards/problem-statement.md](../no-code/prompt-cards/problem-statement.md), paste it into this project, and compare the output quality to a generic chat.
+Skills teach Claude how to handle common PM moments, such as shaping a vague problem or reviewing a prototype honestly. Once added, Claude uses the right one when your request matches, in this project and every other conversation.
+
+1. Download the skill folders you want from [skills/](../../skills/) and zip each folder.
+2. In Claude, open **Customize**, then **Skills**, and upload each zip.
+3. Make sure each skill is turned on.
+
+Skills need code execution to be turned on in Claude's settings. The [skills README](../../skills/README.md) has more detail.
+
+To check it worked, start a new conversation in the project and type: "I have a vague idea for a feature and want to sharpen the problem first." Claude should start asking about the problem rather than suggesting features.
+
+## Step 6: Try a prompt card here
+
+The Level 1 prompt cards work better now that your project has context loaded. Open the [problem statement card](../no-code/prompt-cards/problem-statement.md), paste it into this project, and compare the result with a generic chat.

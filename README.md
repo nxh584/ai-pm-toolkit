@@ -1,26 +1,23 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Status: Active](https://img.shields.io/badge/Status-Active-success.svg)
-![Made for: Cursor](https://img.shields.io/badge/Made%20for-Cursor-black.svg)
-![Made for: Claude Code](https://img.shields.io/badge/Made%20for-Claude%20Code-orange.svg)
-![Made for: Windsurf](https://img.shields.io/badge/Made%20for-Windsurf-blueviolet.svg)
+![Works with: Claude](https://img.shields.io/badge/Works%20with-Claude-orange.svg)
+![Works with: ChatGPT and Codex](https://img.shields.io/badge/Works%20with-ChatGPT%20%26%20Codex-black.svg)
 
 # AI PM Toolkit
 
-A practical toolkit for Product Managers who want to work effectively with AI agents. It gives you the prompts, templates, context documents, and structured workflows to move faster. From problem definition through to working prototypes without needing to write code yourself.
+A practical toolkit for product managers who want to work well with AI. It gives you skills, prompts, templates, context documents and workflows that take you from a fuzzy problem to a working prototype, without needing to write code yourself.
+
+The toolkit works with **Claude** (claude.ai, the Claude desktop app and Claude Code) and **OpenAI** (ChatGPT and Codex). You do not need a code editor for any of it.
 
 ## The fastest way to get started
 
-Don't read the docs. Let your AI tool set this up for you.
-
-Click one of the links below to open a guided setup conversation in your AI tool of choice. It will ask you five questions, configure the right components for how you work, and generate a personalised MY-TOOLKIT.md file you can use to start any future session instantly.
+Let your AI tool set this up for you. Open one of the links below and it will ask you a few questions, set up the parts that suit how you work, and create a personalised `MY-TOOLKIT.md` you can use to start any future session.
 
 **[Set up with Claude](https://claude.ai/new?q=Read+https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md+and+help+me+set+up+the+AI+PM+Toolkit)**
 
-**[Set up with Cursor](cursor://agent?prompt=Read+https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md+and+help+me+set+up+the+AI+PM+Toolkit)**
-
 **[Set up with ChatGPT](https://chatgpt.com/?q=Read+https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md+and+help+me+set+up+the+AI+PM+Toolkit)**
 
-Or copy this prompt and paste it into any AI tool:
+Using Claude Code or Codex? Paste this into a session:
 
 ```
 Read https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md and help me set up the AI PM Toolkit.
@@ -32,129 +29,118 @@ Prefer to set things up yourself? See [QUICKSTART.md](./QUICKSTART.md).
 
 ## Where to start
 
-Not sure where to begin? Start with [toolkit/which-level-am-i.md](toolkit/which-level-am-i.md) - four questions that route you to the right starting point based on where you are today.
+Not sure where to begin? [toolkit/which-level-am-i.md](toolkit/which-level-am-i.md) asks a few questions and points you to the right starting point.
 
-Already using an AI editor? Jump straight to [ide-setup/](ide-setup/) and [QUICKSTART.md](QUICKSTART.md).
-
-There's a shift in the product management landscape. The old cycle of writing specs, handing them off, and waiting for reviews is being replaced by something faster: PMs who can shape problems precisely, give agents the right context, and evaluate output critically. This toolkit helps you build exactly those skills and incorporate them into your daily workflow. Take what you need to improve your process, don't feel obligated to use everything. This is a living document and will be updated regularly as the landscape evolves.
+There is a shift under way in product management. The old cycle of writing specs, handing them off and waiting for reviews is giving way to something faster: PMs who shape problems precisely, give AI the right context, and judge its output critically. This toolkit helps you build those habits into your daily work. Take what you need; you do not have to use everything. It is a living toolkit and will keep changing as the tools do.
 
 ---
 
-## New here? Start in 5 minutes, no setup needed
+## Three levels
 
-You don't need to install anything, clone this repo, or understand how any of the tooling works to get immediate value.
+| Level | You use | Start with |
+|---|---|---|
+| **1. Chat** | Claude or ChatGPT in the browser or app | [Prompt cards](toolkit/no-code/): paste one into any chat |
+| **2. Configured workspace** | A Claude or ChatGPT project, with skills | [Project setup](toolkit/claude-project-setup/) |
+| **3. Agent app** | Claude Code or Codex, working in a project folder | [Your first agent session](toolkit/first-agent-session/) |
 
-**All you need is an AI tool: [Claude](https://claude.ai) (free), [Cursor](https://cursor.com) (free tier), or anything similar.**
+The [MCP server](mcp-server/) is an optional extra for technical users at level 3.
 
-**Do this right now:**
+---
 
-1. Open a new conversation in your AI tool of choice.
-2. Browse to [`skills/problem-shaping.md`](./skills/problem-shaping.md) on GitHub and copy the raw text.
-3. Paste it into your conversation with this message:
+## New here? Start in five minutes
 
-   > "I want to work through a product problem. Please read these instructions first and confirm you understand them: [paste the file contents here]"
+You do not need to install anything.
 
-4. Describe your problem. Let the agent ask you questions. Iterate.
+1. Open a new chat in Claude or ChatGPT.
+2. Open the [problem statement prompt card](toolkit/no-code/prompt-cards/problem-statement.md) and copy the prompt.
+3. Paste it in and describe a real problem you are working on. Let the AI ask you questions.
 
-That's it. No installation, no config, no code. You just turned your AI tool into a structured product thinking partner.
+That is it. You have just turned your AI tool into a structured product thinking partner.
 
-**Ready to go deeper?**
+**Ready to go further?**
 
-- The [QUICKSTART.md](./QUICKSTART.md) walks you through a focused 30-minute session that covers the full core workflow.
-- The [CHEAT_SHEET.md](./CHEAT_SHEET.md) is a single-page reference of every useful command, prompt, and template. Keep it open while you work.
-- The [commands/](./commands/) directory has slash commands for Claude Code and Cursor. Copy the folder into your project and type `/clarify-ambiguity` to start a guided session.
+- [QUICKSTART.md](./QUICKSTART.md) walks you through a focused 30-minute session covering the core workflow.
+- [CHEAT_SHEET.md](./CHEAT_SHEET.md) is a one-page reference to everything in the toolkit.
+- [skills/](./skills/) can be installed once in Claude, ChatGPT or Codex, so the AI uses the right approach automatically.
 
 ---
 
 ## What's in this toolkit
 
-Everything here is a plain text file: prompts, templates, and instructions. Use what you need and ignore the rest.
+Everything here is a plain text file. Use what you need and ignore the rest.
 
 ```text
 ai-pm-toolkit/
 ├── README.md              # This file
-├── QUICKSTART.md          # Guided 30-minute first session
-├── CHEAT_SHEET.md         # Quick-reference card for commands, prompts, and templates
-├── CONTRIBUTING.md        # How to contribute new content
-├── CODE_OF_CONDUCT.md     # Community expectations
-├── .github/               # PR templates, issue forms, and repo automation
-├── toolkit/               # Non-technical PM accessibility layer
-│   ├── no-code/              # Prompt cards for copy-paste use in any AI chat tool
-│   ├── claude-project-setup/ # Configure a persistent AI workspace in Claude or ChatGPT
-│   ├── first-ide-session/    # Step-by-step guide to your first session in Cursor
+├── SETUP.md               # Guided setup your AI tool runs with you
+├── QUICKSTART.md          # A focused 30-minute first session
+├── CHEAT_SHEET.md         # One-page reference
+├── CONTRIBUTING.md        # How to contribute
+├── toolkit/               # Start here if you are not technical
+│   ├── no-code/              # Level 1: prompt cards for any AI chat
+│   ├── claude-project-setup/ # Level 2: a configured workspace in Claude or ChatGPT
+│   ├── first-agent-session/  # Level 3: your first session in Claude Code or Codex
 │   └── which-level-am-i.md   # Not sure where to start? Begin here
-├── ide-setup/             # Drop-in config files for Cursor, Claude Code, and Windsurf
-├── context-docs/          # Templates for giving agents the right background
-├── templates/             # PM document templates (PRD, spec, problem statement, etc.)
-├── prompts/               # Reusable prompts organised by workflow stage
-├── commands/              # Slash commands for use inside Claude Code and Cursor
-├── skills/                # Agent instruction sets that shape how it behaves
+├── skills/                # Install once; the AI uses them when a task matches
+├── agent-setup/           # AGENTS.md and CLAUDE.md for Codex and Claude Code projects
+├── context-docs/          # Templates for giving AI the right background
+├── templates/             # PM document templates (PRD, spec, problem statement and more)
+├── prompts/               # Prompts for specific tasks, to paste into any AI tool
 ├── workflows/             # Step-by-step playbooks for common PM tasks
-├── examples/              # Fully worked, annotated worked examples
-├── cli/                   # Optional CLI: discover and copy content via npx
-└── mcp-server/            # Optional MCP server for Claude Code integration
+├── examples/              # Worked, annotated examples
+├── cli/                   # Optional CLI to find and copy content from your terminal
+└── mcp-server/            # Optional MCP server for Claude and Codex
 ```
 
 ---
 
 ## Pick your starting point
 
-Jump to the section that matches what you want to do today.
-
 ### "I want to build something today"
-→ Open [QUICKSTART.md](QUICKSTART.md) and follow the 30-minute path.
-→ Then run the [Zero-to-Prototype workflow](workflows/zero-to-prototype.md).
-→ When you're ready to generate a first implementation, invoke [`/first-pass-build`](commands/first-pass-build.md).
+- Follow [QUICKSTART.md](QUICKSTART.md).
+- Then run the [zero-to-prototype workflow](workflows/zero-to-prototype.md).
 
-### "I use Cursor, Claude Code, or Windsurf"
-→ Go to [ide-setup/](ide-setup/) and copy the config file for your IDE into your project root.
-→ Copy [commands/](commands/) into the same project root to enable slash commands.
-→ Your agent will now behave as a PM collaborator, not just a code generator.
+### "I use Claude Code or Codex"
+- Copy [agent-setup/](agent-setup/) into your project folder so the agent works as a PM collaborator by default.
+- Install the [skills](skills/) so it picks the right approach for each task.
 
 ### "I need better PM documents"
-→ Use [templates/](templates/) for structured artefact formats (PRDs, specs, problem statements).
-→ Use [prompts/](prompts/) to drive each stage: problem shaping, research, prototyping, and evaluation.
+- Use [templates/](templates/) for structured formats such as PRDs, specs and problem statements.
+- Use [prompts/](prompts/) for each stage: problem shaping, research, prototyping and evaluation.
 
 ### "I just want to grab one thing quickly"
-→ No clone needed. Use the CLI:
+No download needed. Use the CLI:
+
 ```bash
-npx ai-pm-toolkit list prompts
+npx ai-pm-toolkit list skills
 npx ai-pm-toolkit search "clarify"
-npx ai-pm-toolkit copy prompts/problem-shaping/clarify-ambiguity
+npx ai-pm-toolkit copy skills/problem-shaping
 ```
-
-## Not a developer? Start here.
-
-You don't need to write code or configure anything technical to get value from this toolkit. Start with [toolkit/which-level-am-i.md](toolkit/which-level-am-i.md) to find your entry point, or go straight to [toolkit/no-code/](toolkit/no-code/) if you want something useful in the next two minutes.
-
-The toolkit is designed to grow with you. Start wherever feels natural. Every level has a clear path to the next one when you're ready.
 
 ---
 
 ## Philosophy
 
-This toolkit is deliberately modular. You don't need to adopt everything. Grab what's useful for the problem you're working on today and leave the rest.
+The toolkit is deliberately modular. Grab what is useful for the problem you are working on today and leave the rest.
 
-The three core skills it's designed to strengthen are:
+It is built to strengthen three habits:
 
-- **Problem shaping**: being precise about what you're actually trying to solve before involving an agent.
-- **Context curation**: giving the agent the right background so it doesn't have to guess (and guess wrong).
-- **Evaluation**: knowing how to judge agent output critically and iterate toward something useful.
+- **Problem shaping:** being precise about what you are trying to solve before involving AI.
+- **Context curation:** giving AI the background it needs so it does not have to guess.
+- **Evaluation:** judging AI output critically and iterating towards something useful.
 
-These will compound and this workflow will start to feel more natural than the old way very quickly.
+It is also built to be portable. Skills use the open [Agent Skills](https://agentskills.io) format, project instructions use `AGENTS.md`, and tools connect through [MCP](https://modelcontextprotocol.io). These are open standards, so your toolkit is not locked to one provider.
 
 ---
 
-## IDE Setup
+## Agent setup
 
-[ide-setup/](ide-setup/) contains ready-to-use configuration files for **Cursor**, **Claude Code**, and **Windsurf**. Copy the right file into your project root before starting a session. This shapes the agent's default behaviour so it asks better questions, respects scope, and surfaces tradeoffs rather than just generating output.
+[agent-setup/](agent-setup/) contains an `AGENTS.md` for Codex and a one-line `CLAUDE.md` that points Claude Code to the same instructions. Copy both into your project folder. If you already have either file, add to it rather than replacing it.
 
-## MCP Server
+## MCP server
 
-The toolkit ships an installable MCP server that exposes its prompts, skills, workflows, templates, and context docs directly inside MCP-compatible clients. Its headline feature is `build_session`, which assembles a complete, context-rich opening message from skill instructions, selected context docs, and a prompt in a single call.
-
-If you're not using MCP yet, the [commands/](commands/) directory has manual equivalents of the same workflows, including [`/build-session`](commands/build-session.md). Setup and usage details are in [mcp-server/README.md](mcp-server/README.md).
+The optional [MCP server](mcp-server/) connects Claude Code, the Claude desktop app, Codex and the ChatGPT desktop app directly to the toolkit, so the agent can look up skills and prompts and read your context docs for you. It runs on your own computer, so it is aimed at technical users for now.
 
 ## Contributing
 
-Contributions welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for scope, file format requirements, and the review process.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for scope, formats and the review process.

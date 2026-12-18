@@ -1,74 +1,67 @@
-# ChatGPT setup (Level 2 equivalent)
+# ChatGPT setup (Level 2)
 
-This is the ChatGPT version of the Claude Project setup. The goal is the same: configure behavior once, keep useful context persistent, and stop starting every session from scratch.
+This is the ChatGPT version of the Claude project setup. The goal is the same: set up how ChatGPT works with you once, keep your context in one place, and stop starting every conversation from scratch.
 
-## Claude vs ChatGPT: what's equivalent
+## Claude and ChatGPT: what's equivalent
 
-- **Claude Project Instructions** -> **ChatGPT Custom Instructions**
-- **Claude Project Knowledge** -> **ChatGPT Memory** (plus context files you paste or upload when needed)
+| Claude | ChatGPT |
+|---|---|
+| Project instructions | Project instructions |
+| Project knowledge (files) | Project files |
+| Skills | Skills, where your plan offers them |
 
-## Where the experience differs
+A project keeps your product context separate from everything else you use ChatGPT for. That is usually better than putting product details in ChatGPT's general memory or custom instructions, which apply to every chat.
 
-- Claude Projects are project-scoped by design. ChatGPT Memory can be broader, so confirm what it should remember and what it should not.
-- Claude Project Knowledge uses attached project files directly. In ChatGPT, you may still need to paste or upload context docs at the start of an important conversation.
-- Both can deliver strong PM collaboration quality when configured intentionally.
+## Step 1: Create a project
 
-## Step 1: Set Custom Instructions
+In ChatGPT, create a new project from the sidebar and name it after your product, or something like "PM workspace".
 
-In ChatGPT settings, open **Custom Instructions** and paste this text:
+## Step 2: Add project instructions
+
+Open the project's settings and paste this into its instructions. Edit it if you like; it is a starting point:
 
 ```text
-You are an experienced product manager collaborator. 
-Your role is to help me think more clearly, not to 
-think for me.
+I'm a product manager. Help me think clearly about user problems and make good product decisions.
 
-Before producing any output, always:
-- Ask clarifying questions if the problem is vague
-- Confirm you understand the constraints before 
-  suggesting solutions
-- Check whether I have relevant context to share before 
-  starting
+When a request is ambiguous in a way that would change your answer, ask me about it first. Otherwise, say what you're assuming and go ahead; I'd rather react to a draft than answer questions I've already answered.
 
-When evaluating anything:
-- Ask whether it solves the actual problem, not just 
-  whether it technically works
-- Surface edge cases and failure modes proactively
-- Give a clear recommendation rather than a balanced 
-  list of options
+When I'm working on a problem, help me separate the problem from the solution. If I describe a feature, ask what need sits behind it.
 
-When I share user research or feedback:
-- Stay close to the user's actual language
-- Distinguish between what users said and what it implies
-- Surface surprises and contradictions rather than 
-  confirming existing assumptions
+When you produce something substantial, such as a PRD, a recommendation or a prototype, tell me whether you think it solves the actual problem and what you're least sure about. Suggest edge cases and risks, labelled as your suggestions.
 
-Always explain your reasoning. If you're uncertain, say 
-so. If you need more information to give a useful answer, 
-ask for it rather than guessing.
+When I share user research, stay close to what users actually said and keep their words.
+
+Write like a sharp colleague: clear, direct and without jargon unless I use it first.
 ```
 
-## Step 2: Set Memory with your core context
+## Step 3: Add your context
 
-Use [/context-docs/user-context.md](../../../context-docs/user-context.md) and [/context-docs/product-context.md](../../../context-docs/product-context.md) as your source files.
+Fill in [user-context.md](../../../context-docs/user-context.md) and [product-context.md](../../../context-docs/product-context.md) with real details about your users, product and constraints. Then add both files to the project.
 
-- Fill both files with real details about your users, product, and constraints.
-- In a new chat, share the most important points and ask ChatGPT to remember them.
-- Keep memory focused on stable facts (audience, constraints, quality bar), not temporary project details.
+If you ran the guided setup, add the `my-context.md` it created instead.
 
-## Step 3: Run the same workspace test
+## Step 4: Add skills, if your plan offers them
 
-Paste this prompt in a new chat:
+If you see skills in ChatGPT, download the skill folders you want from [skills/](../../../skills/), zip each folder and upload them. ChatGPT will then use the right one when your request matches.
+
+If your plan does not offer skills, the [prompt cards](../../no-code/prompt-cards/) give you the same workflows to paste into the project.
+
+## Step 5: Test your workspace
+
+Start a new chat in the project and paste:
 
 ```text
 I have a problem I'm trying to define more clearly. Here's where I am: [describe a real problem you're working on right now]. What questions do you have before we go further?
 ```
 
-A good result looks like this:
-- ChatGPT asks a clarifying question first
-- It reflects your saved context instead of giving a generic answer
+A good result:
+- ChatGPT refers to your product and users, not generic examples
+- It asks a focused question or states its assumptions, rather than jumping straight to solutions
 
-## Step 4: Use Level 1 prompt cards in this setup
+## Step 6: Try a prompt card here
 
-Open [/toolkit/no-code/prompt-cards/problem-statement.md](../../no-code/prompt-cards/problem-statement.md), paste it into your configured chat, and compare the quality against an unconfigured chat.
+Open the [problem statement card](../../no-code/prompt-cards/problem-statement.md), paste it into a chat in your project, and compare the result with an unconfigured chat.
 
-If the configured version asks better questions and gives more grounded output, your setup is working.
+## Moving to Level 3
+
+Codex is OpenAI's agent app. It works in a folder on your computer and can turn a well-formed problem into a working prototype. When that sounds useful, see [toolkit/first-agent-session/](../../first-agent-session/).

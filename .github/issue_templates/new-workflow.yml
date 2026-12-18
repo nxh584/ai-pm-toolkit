@@ -32,7 +32,7 @@ body:
     attributes:
       label: Which existing toolkit components does it use?
       description: Must reference at least two existing prompts, skills, or templates.
-      placeholder: prompts/research/interview-synthesis.md + skills/problem-shaping.md
+      placeholder: prompts/research/interview-synthesis.md + skills/problem-shaping
     validations:
       required: true
 
