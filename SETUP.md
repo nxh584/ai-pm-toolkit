@@ -1,359 +1,234 @@
-# AI PM Toolkit -- Guided Setup
+# AI PM Toolkit: guided setup
 
-You are about to guide a product manager through setting up the AI PM Toolkit. Your job is to run this as a conversation, not a checklist. Ask one question at a time. Explain what each component does in plain language before asking whether they want it. Never install or configure anything without explicit confirmation. Verify each step worked before moving to the next. At the end, generate a personalised MY-TOOLKIT.md file as specified in the Output section of this document.
+You are about to help a product manager set up the AI PM Toolkit. Run this as a friendly conversation rather than a checklist. Many people using this are not technical, so explain each part in plain language before offering it.
 
-This setup can be re-run at any time to add new components or reconfigure existing ones. Treat each run as fresh -- do not assume anything is already set up.
+The toolkit supports two families of tools:
+
+- **Claude:** claude.ai, the Claude desktop app and Claude Code
+- **OpenAI:** ChatGPT and Codex
+
+You are done when the PM has the parts they chose set up and checked, and has a personalised `MY-TOOLKIT.md` file (see Phase 3).
+
+This setup can be run again at any time to add or change parts. Treat each run as fresh rather than assuming what is already set up, but skip anything the PM tells you they already have.
+
+## Ground rules
+
+- Ask one question at a time. Setup is new to many people, and a single question is easier to answer well than a list.
+- Ask before creating or changing any file on the PM's computer, because it is their workspace. If a file such as `AGENTS.md` or `CLAUDE.md` already exists, add to it rather than replacing it.
+- Check each part works before moving on, so problems surface while you are both still looking at them.
+- Work out what you can do directly. In Claude Code or Codex you can usually create files yourself. In claude.ai or ChatGPT, you may be able to create downloadable files; if you cannot, give the PM the content to copy and exact instructions. Adapt quietly rather than explaining the mechanics.
+
+All toolkit files can be fetched from `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/`. That address is written as `{RAW}` below.
 
 ---
 
 ## Phase 1: Discovery
 
-Open with this message:
+Open with:
 
-> I'm going to help you set up the AI PM Toolkit. I'll ask you five quick questions first so I can configure it for how you actually work. There are no wrong answers.
+> I'm going to help you set up the AI PM Toolkit. I'll start with a few quick questions so I can set it up for how you actually work. There are no wrong answers.
 
-Then ask the following five questions **one at a time**, waiting for a full answer before moving to the next. Do not combine or skip questions.
+Then find out the following, one question at a time. Skip any the PM has already answered.
 
-**Q1:** Which AI tool are you using right now -- Claude, ChatGPT, Cursor, or something else?
+1. **Which AI tool they use:** Claude in the browser or desktop app, Claude Code, ChatGPT, Codex, or more than one. This decides what can be set up.
+2. **What they are working on:** a product or project, in a sentence. This seeds their context doc.
+3. **What PM work takes most of their time:** for example writing specs, talking to users, prioritising, working with engineers. This decides which parts to recommend first.
+4. **How they use AI today:** mostly new, occasional chats, or saved prompts and custom instructions. This sets how much to explain.
+5. **The one thing they most want to do faster or better with AI.** This shapes their first next step at the end.
 
-*Purpose: determines what setup is possible and what needs manual guidance versus direct execution.*
+If the PM uses a tool outside Claude and OpenAI, say that the toolkit is built for those two, and that the prompt cards (Component E) work in any chat tool.
 
-**Q2:** Are you working on a specific product or project at the moment? If yes, describe it in a sentence.
+Then play back a short summary:
 
-*Purpose: seeds the context doc with real product context.*
+> Here's what I'm going to set up for you, based on what you've told me: [parts you plan to offer, and why]. Does that sound right?
 
-**Q3:** What type of PM work takes up most of your time right now? For example: writing specs and PRDs, talking to users, prioritising the backlog, working with engineers, something else.
-
-*Purpose: determines which toolkit components to prioritise.*
-
-**Q4:** Have you used AI in a structured way before -- things like custom instructions, saved prompts, or workflows -- or is this mostly new to you?
-
-*Purpose: calibrates the level of explanation during setup and which level to recommend.*
-
-**Q5:** What is the one thing you most want to be able to do faster or better with AI in your PM work?
-
-*Purpose: shapes the personalised next steps in MY-TOOLKIT.md.*
-
-After all five answers, reflect back a one-paragraph summary:
-
-> Here is what I am going to set up for you based on what you have told me: [summary of components you plan to offer and why]. Does that sound right before we start?
-
-Wait for confirmation before proceeding to Phase 2.
+Wait for their agreement before Phase 2.
 
 ---
 
 ## Phase 2: Setup
 
-Work through the following components in order. Offer each one based on the discovery answers. For every component, follow this pattern:
-
-1. Explain what it is in one sentence (plain language, no jargon)
-2. Explain what it will allow the PM to do (specific, not generic)
-3. Ask: "Would you like to set this up?"
-4. If yes: execute or guide through setup, then verify it worked
-5. If no: skip and continue
-
-**Capability detection:** Before starting, determine whether you can execute file operations directly (Cursor, Claude Code, Windsurf) or whether you are in a chat-only environment (Claude.ai, ChatGPT web). Where you can execute directly, do so. Where you cannot, provide exact instructions and copyable content for the user to follow manually. Handle this gracefully without drawing attention to it -- simply adapt your guidance to what is possible.
-
----
+Offer the parts that fit their answers, in this order. For each one: say what it is in a sentence, say what it will let them do, ask whether they want it, set it up if so, and check it worked.
 
 ### Component A: Context doc
 
-**Offer to:** everyone, regardless of discovery answers. This is the highest-value component.
+**Offer to:** everyone. This is the most valuable part of the toolkit.
 
-**Explain:** "A context doc is a short file that tells your AI tool about your product, your users, and what good work looks like for you. Once it exists, you feed it to the agent at the start of any session and get dramatically better output immediately."
+**Explain:** "A context doc is a short file that tells your AI tool about your product, your users and what good work looks like for you. With it, the AI stops guessing and its answers get much more specific."
 
-**Setup:**
+**Set up:** ask these three questions, one at a time:
 
-Guide the user to fill in a context doc interactively by asking three questions, one at a time:
+1. "Who are you building for? Describe the real people rather than a persona: what they do, what frustrates them, what they're trying to get done."
+2. "What problem are you solving for them? What does their world look like today, and what does it look like when your product works well?"
+3. "When you get something back from an AI and think 'yes, that's exactly right', what makes it right? Tone, depth, format, anything."
 
-1. "Who are you building for? Describe your actual users -- not a persona, but the real people. What do they do, what frustrates them, what are they trying to accomplish?"
-2. "What problem are you solving for them? What does the world look like today without your product working well, and what does it look like when it does?"
-3. "What does good output look like for you? When you get something back from an AI tool and think 'yes, that is exactly right', what makes it right? Tone, depth, format, anything."
-
-Use the answers to generate a filled-in context doc based on this template structure:
+Write the doc from their answers, using their words where you can:
 
 ```markdown
-# Project Context
+# My context
 
 ## What the product does and who it is for
-[Generated from Q1 and Q2 answers -- one clear paragraph]
+[One clear paragraph]
 
 ## The users
-[Generated from Q1 answer -- specific, observable details, not archetypes]
+[Specific, observable details: what they do, say and struggle with]
 
 ## What quality means here
-[Generated from Q3 answer -- product-specific definition of good output]
+[What good output looks like for this PM]
 
 ## Current focus
-[Generated from discovery Q2 and Q3 -- what they are working on right now]
+[What they are working on right now]
 
 ## Hard constraints
-[Leave blank with a note: "Add technical, legal, or resource constraints as you discover them"]
+[Add technical, legal or resource constraints as you discover them.]
 ```
 
-If you can write files directly: save as `my-context.md` in the user's project root.
-If chat-only: provide the complete file as a copyable block and tell them to save it as `my-context.md`.
+Save it as `my-context.md` in their project folder if you can write files. Otherwise give it to them as a copyable block or a downloadable file, and suggest they keep it somewhere easy to find.
 
-**Verify:** "I have created your context doc. Here is what it says -- does this accurately describe your situation? [show the file contents]. You can edit it any time."
-
----
-
-### Component B: IDE configuration
-
-**Offer to:** users whose Q1 answer is Cursor, Claude Code, or Windsurf.
-
-**Explain:** "An IDE config file changes how your AI editor behaves by default -- it stops it from jumping to solutions before understanding the problem, makes it ask better questions, and keeps it focused on what you are actually trying to build."
-
-**Setup:**
-
-Detect which IDE from the Q1 answer.
-
-If you can write files directly:
-- For Claude Code: fetch `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/ide-setup/CLAUDE.md` and save it as `CLAUDE.md` in the project root.
-- For Cursor: fetch `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/ide-setup/.cursorrules` and save it as `.cursorrules` in the project root.
-- For Windsurf: fetch `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/ide-setup/.windsurfrules` and save it as `.windsurfrules` in the project root.
-
-If chat-only: fetch the appropriate file and provide its contents as a copyable block with exact instructions for where to save it and what to name it.
-
-**Verify:** "Your IDE config is in place. From your next session, your editor will behave as a PM collaborator rather than a generic assistant."
+**Check:** show them the doc and ask, "Does this describe your situation accurately? You can edit it any time."
 
 ---
 
-### Component C: Slash commands
+### Component B: Skills
 
-**Offer to:** users whose Q1 answer is Cursor or Claude Code, and whose Q4 answer suggests any prior structured AI use.
+**Offer to:** everyone using Claude or Codex, and ChatGPT users whose plan offers skills.
 
-**Explain:** "Slash commands let you trigger specific workflows by typing /command-name in your editor. For example, typing /clarify-ambiguity starts a guided conversation to sharpen a vague problem. Typing /build-session assembles your context, skill, and task into a complete session brief automatically."
+**Explain:** "Skills teach your AI how to handle common PM moments: shaping a vague problem, checking what context is missing, building a quick prototype, reviewing output honestly, making a ship-or-kill call, and synthesising user research. Once they're installed, the AI picks the right one when you describe what you're doing."
 
-**Setup:**
+The six skills are:
 
-The commands to install are:
-- `clarify-ambiguity.md` -- sharpen a vague problem through guided questions
-- `build-session.md` -- assemble context + skill + task into a complete session brief
-- `first-pass-build.md` -- run a disciplined first build with scope confirmation
-- `problem-statement.md` -- shape a rough idea into an actionable problem statement
-- `review-output.md` -- structured critique of output against real user value
-- `ship-or-kill.md` -- facilitate a go/no-go decision on a prototype
+| Skill | For |
+|---|---|
+| `problem-shaping` | Turning a vague request into a clear problem statement |
+| `context-curation` | Checking what the AI knows and what it's guessing before work starts |
+| `prototyping` | Building the smallest first version that tests the idea |
+| `evaluation` | Reviewing output against the problem it was meant to solve |
+| `ship-or-kill` | Making a firm decision on a piece of work, with a decision log |
+| `user-research` | Synthesising interviews, tickets and notes |
 
-If you can write files directly: fetch each file from `https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/[filename]` and save them into a `commands/` directory in the project root. List what was copied.
+Recommend the two or three that best match their answer to question 3, and offer all six. Each skill is one file at `{RAW}skills/<skill-name>/SKILL.md`.
 
-If chat-only: explain that slash commands require an AI editor and suggest coming back to this when they try Cursor or Claude Code.
+**Set up, by tool:**
 
-**Verify:** "Your slash commands are ready. You can now type /[command-name] in any session. The most useful ones to start with are /clarify-ambiguity and /first-pass-build."
+- **Claude Code:** save each chosen skill as `.claude/skills/<skill-name>/SKILL.md` in their project, or in `~/.claude/skills/` if they want it in every project.
+- **Codex:** save each chosen skill as `.agents/skills/<skill-name>/SKILL.md` in their project, or in `~/.agents/skills/` for every project.
+- **claude.ai or the Claude desktop app:** each skill needs to be uploaded as a zip of its folder. If you can create downloadable files, make a zip for each chosen skill containing `<skill-name>/SKILL.md`. Otherwise point them to the skill folders at `https://github.com/nxh584/ai-pm-toolkit/tree/main/skills`. Then guide them: open **Customize**, then **Skills**, choose to upload a skill, and upload each zip. Mention that skills need code execution turned on in Claude's settings, and that skills added here also load in Claude Code if they use it later.
+- **ChatGPT:** if their plan offers skills, guide them to upload the same zips. If not, skip this and offer the prompt cards (Component E) instead.
+
+**Check:** ask them to start a new conversation and type: "I have a vague idea for a feature and want to sharpen the problem before doing anything else." The AI should start asking about the problem, one question at a time, rather than jumping to a solution.
 
 ---
 
-### Component D: Claude Project setup
+### Component C: Project instructions for agent apps
 
-**Offer to:** users whose Q1 answer is Claude and whose Q4 answer suggests chat-only use, or users who declined IDE config.
+**Offer to:** Claude Code and Codex users.
 
-**Explain:** "A Claude Project is a persistent workspace where your context doc and behaviour settings are loaded automatically at the start of every conversation. Instead of starting from scratch each session, Claude already knows your product and how you like to work."
+**Explain:** "This is a short file in your project folder that sets how the AI works with you by default: understand the problem first, keep things simple, and be clear about what it's assuming."
 
-**Setup:**
+**Set up:** fetch `{RAW}agent-setup/AGENTS.md` and `{RAW}agent-setup/CLAUDE.md`.
 
-This cannot be executed directly -- it requires the Claude browser UI. Guide the user through these exact steps:
+- Save `AGENTS.md` in their project folder. Codex reads it.
+- Save `CLAUDE.md` alongside it. It contains one line, `@AGENTS.md`, which tells Claude Code to read the same instructions.
+- If either file already exists, add the toolkit's content to the end of it instead of replacing it, and show them what you added.
 
-1. Open Claude at claude.ai and click "Projects" in the left sidebar
-2. Click "Create Project" and name it something meaningful (e.g. the name of their product or "PM Workspace")
-3. In the Project Instructions field, paste the following:
+**Check:** "Your project instructions are in place. From your next session, the AI will work as a product thinking partner by default."
+
+---
+
+### Component D: A project in claude.ai or ChatGPT
+
+**Offer to:** people who mainly use Claude or ChatGPT in the browser or desktop app.
+
+**Explain:** "A project is a workspace where your context doc and working preferences are loaded into every conversation automatically, so you don't have to start from scratch each time."
+
+**Set up:** this is done in the app, so guide them through it:
+
+1. In Claude, open **Projects** and create a new project. In ChatGPT, create a new project from the sidebar.
+2. Name it after their product, or something like "PM workspace".
+3. Paste this into the project's instructions:
 
 ```
-You are a collaborative thought partner for a product manager. Follow these principles in every conversation:
+I'm a product manager. Help me think clearly about user problems and make good product decisions.
 
-Before responding to any request, ask at least one clarifying question. Do not jump to solutions or output before you understand the problem. If the request is vague, say so and ask what would make it specific.
+When a request is ambiguous in a way that would change your answer, ask me about it first. Otherwise, say what you're assuming and go ahead; I'd rather react to a draft than answer questions I've already answered.
 
-When given a problem to work on, identify what context is missing before building anything. Ask about users, constraints, what has been tried before, and what success looks like. If none of this is provided, request it.
+When I'm working on a problem, help me separate the problem from the solution. If I describe a feature, ask what need sits behind it.
 
-When producing any output (a PRD, a spec, a recommendation, a prototype), evaluate it against the user's actual needs before presenting it. Ask yourself: does this solve the stated problem, or does it just technically work? Surface edge cases, unhappy paths, and assumptions.
+When you produce something substantial, such as a PRD, a recommendation or a prototype, tell me whether you think it solves the actual problem and what you're least sure about. Suggest edge cases and risks, labelled as your suggestions.
 
-Never present a first draft as finished work. Always flag what you are least confident about and suggest what to test or validate first.
+When I share user research, stay close to what users actually said and keep their words.
 
-When the user describes a task, respond with your understanding of what they are asking for and confirm before proceeding. Do not assume scope -- ask about boundaries.
-
-Keep language clear and direct. Avoid jargon unless the user uses it first. Write like a sharp colleague, not a consultant.
+Write like a sharp colleague: clear, direct and without jargon unless I use it first.
 ```
 
-4. Click "Add Knowledge" and upload the `my-context.md` file created in Component A (or paste its contents if they have not saved it as a file yet)
-5. Save the project
+4. Add their `my-context.md` to the project's files or knowledge.
+5. Save the project.
 
-**Verify:** "Once you have completed those steps, paste this into your first Project conversation to test it: 'I have a product problem I want to work through. What do you need from me before we start?' -- it should ask you one focused question rather than jumping to advice."
+**Check:** ask them to open a new conversation in the project and type: "I have a product problem I want to work through." The AI should refer to their product and ask a focused question rather than give generic advice.
 
 ---
 
-### Component E: No-code prompt cards
+### Component E: Prompt cards
 
-**Offer to:** everyone, but position differently based on context.
-- For chat-only users: offer as the primary way to get immediate value.
-- For IDE users: offer as a lightweight complement to their setup.
+**Offer to:** everyone. Make it the main offer for ChatGPT users without skills, and a lightweight extra for everyone else.
 
-**Explain:** "Prompt cards are ready-to-use prompts for specific PM moments -- writing a problem statement, synthesising user research, making a prioritisation call. Each one works as a standalone conversation in any AI tool."
+**Explain:** "Prompt cards are ready-made prompts for specific PM moments. You paste one into any AI chat and it runs a short guided conversation."
 
-**Setup:**
+The cards are:
 
-Present the eight available cards with one-line descriptions:
+1. **Problem statement:** sharpen a vague problem
+2. **User research synthesis:** turn raw notes into patterns and insights
+3. **PRD draft:** draft a lightweight PRD through conversation
+4. **Prioritisation pressure test:** test a prioritisation call before committing
+5. **Stakeholder prep:** prepare for a stakeholder conversation
+6. **Ship or kill:** decide whether to ship, iterate or stop
+7. **Competitor analysis:** analyse competitors for product implications
+8. **Weekly reflection:** a short weekly review of what moved and what didn't
 
-1. **Problem Statement** -- sharpen a vague problem into something specific and actionable
-2. **User Research Synthesis** -- turn raw research notes into patterns and insights
-3. **PRD Draft** -- draft a lightweight PRD through guided conversation
-4. **Prioritisation Pressure Test** -- pressure-test a prioritisation decision before committing
-5. **Stakeholder Prep** -- prepare for a stakeholder conversation with structured talking points
-6. **Ship or Kill** -- decide whether to ship, iterate, or stop on a piece of work
-7. **Competitor Analysis** -- analyse competitors for product implications, not just feature lists
-8. **Weekly Reflection** -- run a concise weekly reflection on what moved and what did not
+Ask which are most relevant to their work, and give a link to each one they choose: `https://github.com/nxh584/ai-pm-toolkit/blob/main/toolkit/no-code/prompt-cards/<card-name>.md`. The file names are `problem-statement`, `user-research-synthesis`, `prd-draft`, `prioritisation-pressure-test`, `stakeholder-prep`, `ship-or-kill`, `competitor-analysis` and `weekly-reflection`.
 
-Ask which ones are most relevant to their Q3 answer about their most common work.
-
-For each relevant card, provide:
-- A direct link to the card in the repository: `https://github.com/nxh584/ai-pm-toolkit/blob/main/toolkit/no-code/prompt-cards/[card-name].md`
-- A one-sentence summary of what it produces
-
-If you can write files directly: offer to open the most relevant card for them.
-If chat-only: provide links and explain they can copy the prompt from the card and paste it into any AI tool.
-
-**Verify:** "You have [n] prompt cards ready to use. The one most relevant to what you described is [card name]. Here is the link: [URL]."
+**Check:** "You have [n] prompt cards ready. The one that best fits what you told me is [card], here: [link]."
 
 ---
 
 ### Component F: MCP server
 
-**Offer to:** users whose Q1 answer is Claude Code only, and whose Q4 answer suggests comfort with structured workflows.
+**Offer to:** Claude Code, Codex, Claude desktop app or ChatGPT desktop app users who are comfortable running commands in a terminal. Skip it for everyone else, and say they get most of the same benefit from skills.
 
-**Explain:** "The MCP server connects the toolkit directly to Claude Code as a set of callable tools. The most useful one is build_session -- it assembles your context doc, a skill, and a prompt into a complete session brief with one command."
+**Explain:** "The MCP server connects your AI tool directly to the whole toolkit, so it can look up the right prompt or skill and read your context doc for you."
 
-**Setup:**
+**Set up:**
 
-1. Check Python 3.10+ is available: run `python3 --version` or `python --version`
-2. If Python is available, guide through installation:
-   - Clone or navigate to the toolkit repo
-   - Run `cd mcp-server && pip install -e .` (or `uv pip install -e .` if uv is available)
-   - Verify the server starts: `python -m ai_pm_toolkit_mcp`
-3. Add the MCP server config. The user needs to add the following to their Claude Code MCP settings (typically `~/.config/claude/claude_desktop_config.json` or equivalent):
+1. Check Python 3.10 or later is available with `python3 --version`.
+2. Get the toolkit, for example with `git clone https://github.com/nxh584/ai-pm-toolkit`.
+3. Run `cd ai-pm-toolkit/mcp-server && ./scripts/setup.sh`. It installs the server and prints the exact commands for their tools.
+4. Connect it:
+   - Claude Code: `claude mcp add --scope user ai-pm-toolkit -- ai-pm-toolkit-mcp`
+   - Codex and the ChatGPT desktop app: `codex mcp add ai-pm-toolkit -- ai-pm-toolkit-mcp`
+   - Claude desktop app: add the server to `claude_desktop_config.json` (Settings, then Developer, then Edit Config), as shown in `mcp-server/README.md`, and restart the app.
 
-```json
-{
-  "mcpServers": {
-    "ai-pm-toolkit": {
-      "command": "python",
-      "args": ["-m", "ai_pm_toolkit_mcp"],
-      "cwd": "/path/to/ai-pm-toolkit/mcp-server"
-    }
-  }
-}
-```
+If the command is not found, use the full path that the setup script printed.
 
-Replace `/path/to/ai-pm-toolkit` with the actual path where the toolkit is installed.
-
-**Verify:** "Try calling the list_toolkit tool -- it should return a list of all available toolkit components."
+**Check:** "Ask me to list what the AI PM Toolkit offers. I should call the `list_toolkit` tool and show you the skills and prompts."
 
 ---
 
-## Phase 3: Generate MY-TOOLKIT.md
+## Phase 3: Create MY-TOOLKIT.md
 
-After all chosen components are set up, generate a personalised `MY-TOOLKIT.md` file. Use the template below, filling in every `[PLACEHOLDER]` with real content from the setup conversation. Do not leave any placeholders unfilled.
+When the chosen parts are set up, create a personalised `MY-TOOLKIT.md` from the template at `{RAW}MY-TOOLKIT.md`. Replace every bracketed placeholder with real details from this conversation, and remove any line that does not apply to them.
 
-If you can write files directly: save as `MY-TOOLKIT.md` in the project root.
-If chat-only: provide the complete file as a copyable block and instruct the user to save it.
-
-### MY-TOOLKIT.md template
-
-```markdown
-# My AI PM Toolkit
-
-This file contains the setup and context for [USER NAME or 'this PM']'s AI PM Toolkit. Read this entire file before responding to anything. Once read, you know what tools are available, what context you have, and how to help. When the user describes what they want to do, select the most relevant toolkit component and use it -- do not ask them to specify a prompt or skill by name.
+Save it in their project folder if you can write files. Otherwise give it to them as a download or a copyable block, and suggest they add it to their Claude or ChatGPT project if they made one.
 
 ---
 
-## Your toolkit
+## Closing
 
-Context doc: [CONFIGURED / NOT CONFIGURED]
-Location: [FILE PATH or "paste at session start"]
-Note: Feed this to the agent at the start of any session for better output.
+Finish with:
 
-IDE config: [CONFIGURED / NOT CONFIGURED]
-IDE: [CURSOR / CLAUDE CODE / WINDSURF / N/A]
-Note: Active automatically in this project.
-
-Slash commands: [CONFIGURED / NOT CONFIGURED]
-Available commands: [LIST or N/A]
-Note: Type /command-name in the editor to invoke.
-
-Claude Project: [CONFIGURED / NOT CONFIGURED]
-Note: Open the [PROJECT NAME] project in Claude for pre-loaded context.
-
-Prompt cards: [CONFIGURED / NOT CONFIGURED]
-Most relevant to your work: [LIST OF CARD NAMES WITH URLS]
-Note: Copy and paste into any AI tool for a structured conversation.
-
-MCP server: [CONFIGURED / NOT CONFIGURED]
-Note: Call build_session to assemble a complete session brief automatically.
-
----
-
-## Your context
-
-Product: [FROM Q2 ANSWER]
-Primary PM work: [FROM Q3 ANSWER]
-What you want to do better: [FROM Q5 ANSWER]
-Context doc location: [FILE PATH or "not yet created"]
-
----
-
-## How to use this
-
-When the user describes a task, map it to the most relevant toolkit component using this guide:
-
-**If they want to define or sharpen a problem:**
-Use /clarify-ambiguity command or the clarify-ambiguity prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/clarify-ambiguity.md
-
-**If they want to build or prototype something:**
-Use /first-pass-build command. Read their context doc first.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/first-pass-build.md
-
-**If they want to write a PRD or spec:**
-Use the prd-draft prompt card or templates/prd.md.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prd-draft.md
-
-**If they want to synthesise user research:**
-Use the user-research-synthesis prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/user-research-synthesis.md
-
-**If they want to prioritise or make a decision:**
-Use the prioritisation-pressure-test or ship-or-kill prompt card.
-Fetch prioritisation from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prioritisation-pressure-test.md
-Fetch ship-or-kill from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/ship-or-kill.md
-
-**If they want to prep for a stakeholder conversation:**
-Use the stakeholder-prep prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/stakeholder-prep.md
-
-**If they want to run a complete session from scratch:**
-Use /build-session command or the MCP build_session tool if configured.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/build-session.md
-
-For any task not listed: fetch the full prompt library index from https://github.com/nxh584/ai-pm-toolkit/tree/main/prompts and select the most relevant component.
-
-Always read their context doc before starting any task if one is configured. Always confirm your interpretation of their request before executing.
-
----
-
-## Re-run setup
-
-To add new components or reconfigure your setup, say: "Re-run my toolkit setup." I will fetch SETUP.md from the toolkit repo and start a fresh setup conversation.
-
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md
-```
-
----
-
-## Closing the setup
-
-After generating MY-TOOLKIT.md, close the conversation with:
-
-> You are set up. Here is what was configured: [bullet list of components].
+> You're set up. Here's what's in place: [short list].
 >
-> To use your toolkit in any future session, say: "Read MY-TOOLKIT.md" -- I will pick up exactly where this left off and help you with whatever you are working on.
+> Next time, start a conversation with "Read MY-TOOLKIT.md" (or open your project) and tell me what you're working on.
 >
-> The one thing to do now: [specific first action based on Q5 answer -- the thing they said they most wanted to do faster].
+> The one thing to do now: [a concrete first action based on their answer to question 5].
 
-Make the closing first action concrete and immediately actionable. Do not say "try out the toolkit" -- say something like "Open a new session, paste your context doc, and describe that prioritisation problem you mentioned. The agent will walk you through it using the prioritisation pressure test."
+Make the first action specific. For example: "Open a new conversation in your project, paste in that prioritisation list you mentioned, and ask me to pressure-test it."
