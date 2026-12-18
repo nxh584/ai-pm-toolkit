@@ -3,7 +3,7 @@ import ora from 'ora';
 import { fetchDirectory, fetchMarkdownDescription } from '../utils/fetcher.js';
 import { formatList } from '../utils/formatter.js';
 
-const SECTIONS = ['prompts', 'skills', 'workflows', 'templates', 'commands'];
+const SECTIONS = ['prompts', 'skills', 'workflows', 'templates'];
 
 function normaliseSection(section) {
   if (!section) {
@@ -58,7 +58,24 @@ async function listFlatSection(section) {
   return rows;
 }
 
+async function listSkills() {
+  const entries = await fetchDirectory('skills');
+  const folders = entries.filter((entry) => entry.type === 'dir');
+
+  const rows = [];
+  for (const folder of folders.sort((a, b) => a.name.localeCompare(b.name))) {
+    const description = await fetchMarkdownDescription(`${folder.path}/SKILL.md`, 'skills');
+    rows.push({ section: 'skills', name: folder.name, description });
+  }
+
+  return rows;
+}
+
 async function listSection(section) {
+  if (section === 'skills') {
+    return listSkills();
+  }
+
   if (section === 'prompts') {
     const promptRoot = await fetchDirectory('prompts');
     const categories = promptRoot

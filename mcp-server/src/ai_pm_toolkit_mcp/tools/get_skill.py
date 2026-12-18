@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from ..utils import get_skill_path, get_toolkit_root, list_markdown_files, read_markdown_file
+from ..utils import get_skill_path, get_toolkit_root, list_skill_names, read_markdown_file
 
 
 async def handle_get_skill(name: str) -> str:
@@ -17,8 +17,7 @@ async def handle_get_skill(name: str) -> str:
             f"{content}"
         )
     except FileNotFoundError as exc:
-        skills_dir = get_toolkit_root() / "skills"
-        available = list_markdown_files(skills_dir)
+        available = list_skill_names()
         suggestions = "\n".join(f"- `{item}`" for item in available)
         return (
             f"Could not find skill `{name}`.\n"
