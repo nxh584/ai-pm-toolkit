@@ -3,7 +3,7 @@ import ora from 'ora';
 import { fetchDirectory, fetchMarkdownDescription } from '../utils/fetcher.js';
 import { formatSearchResults } from '../utils/formatter.js';
 
-const SEARCHABLE_SECTIONS = ['prompts', 'skills', 'workflows', 'commands'];
+const SEARCHABLE_SECTIONS = ['prompts', 'skills', 'workflows'];
 
 function scoreResult(name, description, query) {
   const q = query.toLowerCase();
@@ -48,6 +48,25 @@ async function collectPromptEntries() {
   return entries;
 }
 
+async function collectSkillEntries() {
+  const entries = await fetchDirectory('skills');
+  const rows = [];
+
+  for (const entry of entries) {
+    if (entry.type !== 'dir') {
+      continue;
+    }
+    rows.push({
+      section: 'skills',
+      path: `${entry.path}/SKILL.md`,
+      name: entry.name,
+      description: await fetchMarkdownDescription(`${entry.path}/SKILL.md`, 'skills')
+    });
+  }
+
+  return rows;
+}
+
 async function collectFlatEntries(section) {
   const files = await fetchDirectory(section);
   const entries = [];
@@ -83,9 +102,8 @@ export async function runSearch(query) {
     const rows = [];
     rows.push(...(await collectPromptEntries()));
 
-    for (const section of SEARCHABLE_SECTIONS.filter((item) => item !== 'prompts')) {
-      rows.push(...(await collectFlatEntries(section)));
-    }
+    rows.push(...(await collectSkillEntries()));
+    rows.push(...(await collectFlatEntries('workflows')));
 
     const ranked = rows
       .map((row) => ({

@@ -1,6 +1,6 @@
 {
   "name": "ai-pm-toolkit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "CLI for the AI PM Toolkit — discover and use PM prompts, skills, and workflows from your terminal",
   "type": "module",
   "bin": {

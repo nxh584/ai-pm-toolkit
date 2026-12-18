@@ -25,9 +25,9 @@ npx ai-pm-toolkit copy prompts/problem-shaping/clarify-ambiguity
 
 | Command | What it does |
 |---|---|
-| `npx ai-pm-toolkit list [section]` | Lists available content with one-line descriptions. Section can be: `prompts`, `skills`, `workflows`, `templates`, `commands`, or `all`. Omit for a summary count. |
+| `npx ai-pm-toolkit list [section]` | Lists available content with one-line descriptions. Section can be: `prompts`, `skills`, `workflows`, `templates`, or `all`. Omit for a summary count. |
 | `npx ai-pm-toolkit get <path>` | Fetches a file and prints it to the terminal. Path can be with or without `.md`. |
-| `npx ai-pm-toolkit search <query>` | Searches filenames and descriptions across prompts, skills, workflows, and commands. |
+| `npx ai-pm-toolkit search <query>` | Searches names and descriptions across prompts, skills and workflows. |
 | `npx ai-pm-toolkit copy <path>` | Fetches a file and copies its full contents to your clipboard. |
 
 ---

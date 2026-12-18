@@ -12,13 +12,13 @@ const program = new Command();
 
 program
   .name('ai-pm-toolkit')
-  .description('Discover and use AI PM Toolkit prompts, skills, workflows, and commands from your terminal.')
-  .version('1.0.0');
+  .description('Discover and use AI PM Toolkit prompts, skills and workflows from your terminal.')
+  .version('1.1.0');
 
 program
   .command('list')
   .description('List toolkit resources by section.')
-  .argument('[section]', 'Section to list: prompts, skills, workflows, templates, commands, all')
+  .argument('[section]', 'Section to list: prompts, skills, workflows, templates, all')
   .action(async (section) => {
     await runList(section);
   });
@@ -26,7 +26,7 @@ program
 program
   .command('get')
   .description('Fetch and print a toolkit file by path.')
-  .argument('<path>', 'Path such as prompts/problem-shaping/clarify-ambiguity')
+  .argument('<path>', 'Path such as skills/problem-shaping or prompts/problem-shaping/clarify-ambiguity')
   .action(async (path) => {
     await runGet(path);
   });

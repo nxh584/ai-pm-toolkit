@@ -33,9 +33,22 @@ def get_prompt_path(category: str, name: str) -> Path:
 
 
 def get_skill_path(name: str) -> Path:
-    skill_name = _normalise_name(name)
-    skill_path = get_toolkit_root() / "skills" / f"{skill_name}.md"
+    """Resolve a skill in the Agent Skills layout: skills/<name>/SKILL.md."""
+    skill_name = _normalise_name(name).removesuffix("/SKILL").strip("/")
+    skill_path = get_toolkit_root() / "skills" / skill_name / "SKILL.md"
     return _require_path(skill_path, "Skill")
+
+
+def list_skill_names() -> list[str]:
+    """List skill folder names that contain a SKILL.md file."""
+    skills_dir = get_toolkit_root() / "skills"
+    if not skills_dir.is_dir():
+        raise FileNotFoundError(f"Directory not found at: {skills_dir}")
+    return sorted(
+        entry.name
+        for entry in skills_dir.iterdir()
+        if entry.is_dir() and (entry / "SKILL.md").is_file()
+    )
 
 
 def get_workflow_path(name: str) -> Path:

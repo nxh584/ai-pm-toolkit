@@ -49,3 +49,25 @@ def parse_first_section(content: str, heading: str) -> str:
             collected.append(line)
 
     return "\n".join(collected).strip()
+
+
+def parse_frontmatter(content: str) -> dict[str, str]:
+    """Return simple key/value pairs from a leading YAML frontmatter block.
+
+    Handles the flat ``name`` and ``description`` fields used by Agent Skills,
+    including descriptions folded onto indented continuation lines.
+    """
+    match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n", content, re.DOTALL)
+    if not match:
+        return {}
+
+    fields: dict[str, str] = {}
+    current: str | None = None
+    for raw in match.group(1).splitlines():
+        pair = re.match(r"^([A-Za-z_-]+):\s*(.*)$", raw)
+        if pair:
+            current = pair.group(1)
+            fields[current] = pair.group(2).strip().strip("\"'")
+        elif current and raw.startswith((" ", "\t")) and raw.strip():
+            fields[current] = f"{fields[current]} {raw.strip()}".strip()
+    return fields
