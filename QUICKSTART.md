@@ -1,160 +1,112 @@
-# Quickstart Guide
+# Quickstart
 
-**Prefer a guided setup?** Let your AI tool handle this for you instead. See the [automated setup](./README.md#the-fastest-way-to-get-started) in the README -- it is faster and requires no reading.
-
----
-
-A focused 30-minute session to get from zero to a working first prototype, with your AI agent doing most of the heavy lifting.
-
-> [!NOTE]
-> **Not comfortable with terminals yet?**
-> Skip ahead to Step 2. You don't need a terminal to get value from the toolkit. Come back to Step 1 when you're ready to go deeper.
+**Prefer a guided setup?** Your AI tool can do this for you. See the [guided setup](./README.md#the-fastest-way-to-get-started) in the README.
 
 ---
+
+A focused 30-minute session to get from a problem to a first prototype or draft, with AI doing most of the heavy lifting.
 
 ## Before you begin
 
-You need one of the following:
-- [Claude](https://claude.ai) (free tier is fine, Claude 3.5 Sonnet or above recommended)
-- [Cursor](https://cursor.com) (free tier works for this session)
-- [Windsurf](https://codeium.com/windsurf) (free tier works for this session)
+You need one of these:
 
-You don't need to clone this repo. The session will work by copying individual files from GitHub.
+- **Claude:** claude.ai or the Claude desktop app (the free plan is fine for this session), or Claude Code
+- **OpenAI:** ChatGPT (the free plan is fine for this session), or Codex
+
+You do not need to download this repo. You can copy individual files from GitHub as you go.
 
 ---
 
-## Step 1: Set up your AI environment (5 min)
+## Step 1: Set up your AI tool (5 minutes, optional)
 
-*Skip this step if you're using Claude via the web browser. It's not needed there.*
+**Using claude.ai or ChatGPT?** Skip to Step 2. If you want a workspace that remembers your context between sessions, set up a [project](./toolkit/claude-project-setup/) afterwards.
 
-If you're using **Cursor**, **Claude Code**, or **Windsurf**, setting up IDE rules takes 2 minutes and makes your agent significantly more useful for PM work. Without this, you'll get a generic coding assistant. With it, you'll get an agent that asks clarifying questions, respects scope, and calls out risks.
+**Using Claude Code or Codex?** Two quick things make the agent much more useful for PM work:
 
-**What to do:**
-
-1. Open the [`ide-setup/`](./ide-setup/) directory in this repo.
-2. Copy the file that matches your IDE into the **root folder of whatever project you're working in**:
-   - **Cursor** → `.cursorrules`
-   - **Claude Code** → `CLAUDE.md`
-   - **Windsurf** → `.windsurfrules`
-3. Also copy the entire [`commands/`](./commands/) directory into the same project root. This gives you slash commands you can invoke during your session.
-
-That's it. Next time you open a session in that project, your agent will pick up the rules automatically.
+1. Copy both files from [`agent-setup/`](./agent-setup/) (`AGENTS.md` and `CLAUDE.md`) into the folder you are working in. If the folder already has either file, add the toolkit's content to it rather than replacing it.
+2. Install the [skills](./skills/): copy the skill folders into `.claude/skills/` for Claude Code, or `.agents/skills/` for Codex.
 
 > [!TIP]
-> If you're not working in a specific project yet, just create a temporary folder (e.g. `my-pm-session/`) and copy both things there. The agent will still pick them up.
+> Not working in a specific project yet? Create an empty folder such as `my-pm-session/` and use that.
 
 ---
 
-## Step 2: Ground your agent in context (10 min)
+## Step 2: Give the AI some context (10 minutes)
 
-This is the most important step. AI agents hallucinate when they don't have context. They fill in blanks with plausible-sounding guesses that are often wrong. The fix is to give them the right background upfront.
+This is the most important step. Without context, AI fills the gaps with plausible guesses that are often wrong.
 
-**What to do:**
+1. Open the user context template, [`context-docs/user-context.md`](./context-docs/user-context.md), and copy it.
+2. Fill it in for the main user of whatever you are working on today.
 
-1. Find the user context template at [`context-docs/user-context.md`](./context-docs/user-context.md). Copy its contents.
-2. Fill it out for the **primary user** of the thing you're building or improving today.
-
-**How to fill it out well (this matters):**
-- Use real, specific observations, not idealisations. "She checks Slack on her phone first thing before opening her laptop" is useful. "She is a busy professional who values efficiency" is not.
+**How to fill it in well:**
+- Use real, specific observations. "She checks Slack on her phone before opening her laptop" is useful. "She is a busy professional who values efficiency" is not.
 - Include direct quotes where you have them.
-- Note what the user *doesn't* do or doesn't know. Constraints are as important as goals.
-- You only need 3–5 solid observations to make a meaningful difference.
+- Note what users do not do or do not know. Constraints matter as much as goals.
+- Three to five solid observations make a real difference.
 
-3. Paste the completed context doc at the start of your agent conversation with this message:
+3. Paste it at the start of your conversation, or save it in your project folder if you are using Claude Code or Codex, with:
 
-   > "Here's the context for my current project. Please keep this in mind for everything we discuss today. Ask me if anything is unclear."
+   > "Here's the context for what I'm working on. Keep it in mind for everything we discuss today."
 
 ---
 
-## Step 3: Shape the problem (10 min)
+## Step 3: Shape the problem (10 minutes)
 
-Before asking the agent to build anything, you need to be precise about what problem you're actually solving. This step will feel slow the first time. It gets faster, and it prevents you from spending an hour generating output for the wrong problem.
+Before asking for anything to be built, get precise about the problem. This feels slow the first time. It gets faster, and it saves you an hour of output aimed at the wrong thing.
 
-**What to do:**
+- **If you installed the skills:** say "Help me shape this problem: [a sentence or two]". The `problem-shaping` skill will take it from there.
+- **If not:** paste the [problem statement prompt card](./toolkit/no-code/prompt-cards/problem-statement.md) and describe your problem.
 
-1. Open [`templates/problem-statement.md`](./templates/problem-statement.md) and copy it into your conversation.
-2. Tell your agent:
-
-   > "Help me fill out this problem statement for [describe your problem in a sentence]. Ask me questions to help me be more specific."
-
-3. Let the agent drive. Answer its questions. Push back if something feels off. The goal is a problem statement specific enough that the agent could act on it without asking you more questions.
-
-**Alternatively**, use the clarify-ambiguity slash command if you set up commands in Step 1:
-
-```
-/clarify-ambiguity
-```
-
-This runs a structured Q&A session to surface hidden assumptions and constraints in your problem.
+Answer the questions, push back where something feels off, and aim for a problem statement specific enough that someone could act on it without asking you more.
 
 > [!TIP]
-> If your problem statement has more than one core problem in it, split it. Agents perform best when the scope is tight.
+> If your problem statement contains more than one core problem, split it. AI works best when the scope is tight.
 
 ---
 
-## Step 4: Generate a first pass (5 min)
+## Step 4: Generate a first pass (5 minutes)
 
-You now have a grounded agent (context) and a specific problem (problem statement). This is the moment to generate your first output.
+1. Ask for it:
 
-**What to do:**
+   > "Based on the context and problem statement, give me a first-pass [prototype / spec / brief / plan]. Keep it to the core problem and don't over-build this first version."
 
-1. Tell your agent:
+   With the skills installed, the `prototyping` skill will share a short plan first. Check it, then let it build.
 
-   > "Based on the context and problem statement we've discussed, give me a first-pass [prototype / spec / brief / plan]. Keep it focused on the core problem only and don't over-engineer this first version."
+2. Review what comes out rather than just accepting it:
+   - Does it address the actual problem, or a simpler version of it?
+   - What is it assuming that you have not confirmed?
+   - What is missing?
 
-   Or, if you set up commands in Step 1:
-
-   ```
-   /first-pass-build
-   ```
-
-2. Review the output. Don't just accept it. Ask yourself:
-   - Does this address the actual problem, or a simplified version of it?
-   - What assumptions is the agent making that I haven't confirmed?
-   - What's missing?
-
-3. Use [`/review-output`](./commands/review-output.md) or the prompts in [`prompts/evaluation/`](./prompts/evaluation/) to structure your evaluation.
+3. For a structured review, ask "Does this solve the problem we defined?" (the `evaluation` skill handles this), or paste the [review output prompt](./prompts/evaluation/review-output.md).
 
 ---
 
-## Step 5: Reflect before you close (5 min)
+## Step 5: Reflect before you close (5 minutes)
 
-This step is easy to skip and worth doing. Five minutes of reflection now will make your next session noticeably better.
+Five minutes now makes your next session noticeably better. Open [`templates/retrospective.md`](./templates/retrospective.md) and answer honestly:
 
-**What to do:**
-
-1. Open [`templates/retrospective.md`](./templates/retrospective.md).
-2. Answer the key questions honestly. No need to write essays:
-   - Where did the agent do well?
-   - Where did it go wrong, and why? (Almost always: missing context or a fuzzy problem statement.)
-   - What's one thing you'll change about how you set up your next session?
+- Where did the AI do well?
+- Where did it go wrong, and why? It is usually missing context or a fuzzy problem statement.
+- What is one thing you will change about how you set up your next session?
 
 ---
 
 ## What to expect
 
-A few things worth knowing going in:
-
-- **The first output is a sketch, not a final answer.** That's by design. Use it to surface assumptions and identify what needs sharpening, not to ship immediately.
-- **Agents are very literal.** If your problem statement is vague, the output will be confidently wrong rather than usefully approximate. The more precise your input, the closer the output.
-- **Context is the main lever.** Most cases where an agent gives bad output come down to missing constraints: things you knew but didn't tell it. Good context docs fix this.
+- **The first output is a sketch, not a final answer.** Use it to surface assumptions and find what needs sharpening.
+- **AI takes you at your word.** A vague problem statement gets a confidently wrong answer rather than a usefully approximate one.
+- **Context is the main lever.** Most bad output comes down to something you knew but did not say.
 
 ---
 
 ## Where to go next
 
-Based on what you found in this session:
-
-| If you struggled with… | Go here |
+| If you struggled with | Go here |
 |---|---|
-| Articulating the problem clearly | [`prompts/problem-shaping/`](./prompts/problem-shaping/) and [`/clarify-ambiguity`](./commands/clarify-ambiguity.md) |
-| Output that felt disconnected from real users | [`context-docs/`](./context-docs/): add more specificity to your user context |
+| Describing the problem clearly | The [`problem-shaping`](./skills/problem-shaping/SKILL.md) skill and [`prompts/problem-shaping/`](./prompts/problem-shaping/) |
+| Output that felt disconnected from real users | [`context-docs/`](./context-docs/): make your user context more specific |
 | Turning a prototype into a proper spec | [`workflows/discovery-to-spec.md`](./workflows/discovery-to-spec.md) |
-| Deciding whether to continue or cut a feature | [`workflows/ship-or-kill.md`](./workflows/ship-or-kill.md) |
-| Keeping up a regular AI-native PM practice | [`workflows/weekly-pm-routine.md`](./workflows/weekly-pm-routine.md) |
+| Deciding whether to continue or cut something | The [`ship-or-kill`](./skills/ship-or-kill/SKILL.md) skill and [`workflows/ship-or-kill.md`](./workflows/ship-or-kill.md) |
+| Keeping up a regular practice | [`workflows/weekly-pm-routine.md`](./workflows/weekly-pm-routine.md) |
 
----
-
-## If you want to go further in this session
-
-The [CHEAT_SHEET.md](./CHEAT_SHEET.md) has every command, prompt, template, and workflow on one page. Keep it open while you work.
+[CHEAT_SHEET.md](./CHEAT_SHEET.md) has everything in the toolkit on one page.

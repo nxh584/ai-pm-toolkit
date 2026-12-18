@@ -23,9 +23,16 @@ function normalisePath(inputPath) {
     throw new Error('Path is required and must be a string.');
   }
 
-  const trimmed = inputPath.trim().replace(/^\/+/, '');
+  const trimmed = inputPath.trim().replace(/^\/+/, '').replace(/\/+$/, '');
   if (!trimmed) {
     throw new Error('Path cannot be empty.');
+  }
+
+  // Skills use the Agent Skills layout: skills/<name>/SKILL.md.
+  // Accept the short form `skills/<name>` (and the old `skills/<name>.md`).
+  const skill = trimmed.match(/^skills\/([^/]+?)(?:\.md)?$/);
+  if (skill && skill[1].toLowerCase() !== 'readme') {
+    return `skills/${skill[1]}/SKILL.md`;
   }
 
   return trimmed.endsWith('.md') ? trimmed : `${trimmed}.md`;
@@ -129,8 +136,7 @@ export async function fetchMarkdownDescription(path, section = 'generic') {
   const headingBySection = {
     prompts: 'When to use this',
     workflows: 'What this is',
-    skills: 'What this skill does',
-    commands: null,
+    skills: null,
     templates: null,
     generic: null
   };
@@ -210,13 +216,32 @@ export async function fetchMarkdownDescription(path, section = 'generic') {
     return bucket.join(' ').trim();
   }
 
-  let description = '';
-  if (primaryHeading) {
-    description = extractSection(primaryHeading);
-
-    if (!description && section === 'skills') {
-      description = extractSection('When to load this skill');
+  function frontmatterDescription() {
+    const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
+    if (!match) {
+      return '';
     }
+    const collected = [];
+    let inDescription = false;
+    for (const raw of match[1].split(/\r?\n/)) {
+      const field = raw.match(/^([A-Za-z_-]+):\s*(.*)$/);
+      if (field) {
+        inDescription = field[1] === 'description';
+        if (inDescription) {
+          collected.push(field[2].replace(/^["']|["']$/g, ''));
+        }
+      } else if (inDescription && /^\s+\S/.test(raw)) {
+        collected.push(raw.trim());
+      }
+    }
+    return collected.join(' ').trim();
+  }
+
+  let description = '';
+  if (section === 'skills') {
+    description = frontmatterDescription();
+  } else if (primaryHeading) {
+    description = extractSection(primaryHeading);
   }
 
   if (!description) {

@@ -12,7 +12,7 @@ Instead of guessing, Alex decides to use the AI agent as a sparring partner to f
 
 ## 2. Extracting the True Constraints
 
-Alex opens Cursor, attaches the `context-doc.md` and the raw list of 12 features. 
+Alex opens Claude, attaches the `context-doc.md` and the raw list of 12 features. 
 
 **[Alex's Prompt]**
 *(Using a modified `extract-constraints.md` prompt)*:

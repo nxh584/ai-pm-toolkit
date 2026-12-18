@@ -4,7 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..utils import get_toolkit_root, list_markdown_files, parse_first_section, read_markdown_file
+from ..utils import (
+    get_toolkit_root,
+    list_markdown_files,
+    list_skill_names,
+    parse_first_section,
+    parse_frontmatter,
+    read_markdown_file,
+)
 
 VALID_SECTIONS = {"prompts", "skills", "workflows", "templates", "all"}
 PROMPT_CATEGORIES = ["problem-shaping", "prototyping", "research", "evaluation"]
@@ -37,9 +44,7 @@ def _description_for_file(path: Path, section: str) -> str:
     elif section == "workflows":
         text = parse_first_section(content, "What this is")
     elif section == "skills":
-        text = parse_first_section(content, "What this skill does")
-        if not text:
-            text = parse_first_section(content, "When to load this skill")
+        text = parse_frontmatter(content).get("description", "")
     else:
         text = ""
 
@@ -97,6 +102,23 @@ def _render_section(root: Path, section: str, heading: str) -> str:
     return "\n".join(lines)
 
 
+def _render_skills(root: Path) -> str:
+    lines: list[str] = ["## Skills"]
+    try:
+        names = list_skill_names()
+    except FileNotFoundError:
+        return "\n".join(lines + ["", "- No skills found."])
+
+    if not names:
+        return "\n".join(lines + ["", "- No skills found."])
+
+    for name in names:
+        path = root / "skills" / name / "SKILL.md"
+        lines.append(f"- `{name}`: {_description_for_file(path, 'skills')}")
+
+    return "\n".join(lines)
+
+
 async def handle_list_toolkit(section: str = "all") -> str:
     """List toolkit components with one-line descriptions."""
     selected = (section or "all").strip().lower()
@@ -109,7 +131,7 @@ async def handle_list_toolkit(section: str = "all") -> str:
     if selected == "prompts":
         return _render_prompts(root)
     if selected == "skills":
-        return _render_section(root, "skills", "Skills")
+        return _render_skills(root)
     if selected == "workflows":
         return _render_section(root, "workflows", "Workflows")
     if selected == "templates":
@@ -117,7 +139,7 @@ async def handle_list_toolkit(section: str = "all") -> str:
 
     blocks = [
         _render_prompts(root),
-        _render_section(root, "skills", "Skills"),
+        _render_skills(root),
         _render_section(root, "workflows", "Workflows"),
         _render_section(root, "templates", "Templates"),
     ]

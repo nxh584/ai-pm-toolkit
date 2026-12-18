@@ -61,51 +61,27 @@ verify_install() {
 }
 
 print_config() {
-  local os_name
-  os_name="$(uname -s)"
-
-  local config_path
-  case "${os_name}" in
-    Darwin)
-      config_path="$HOME/.claude/claude_desktop_config.json"
-      ;;
-    Linux)
-      config_path="$HOME/.claude/claude_desktop_config.json"
-      ;;
-    CYGWIN*|MINGW*|MSYS*)
-      config_path='%APPDATA%\\Claude\\claude_desktop_config.json'
-      ;;
-    *)
-      config_path="$HOME/.claude/claude_desktop_config.json"
-      ;;
-  esac
+  local command_path
+  command_path="$(command -v ai-pm-toolkit-mcp)"
 
   print_info ""
-  print_info "Claude Code MCP config file: ${config_path}"
-  print_info "Use this JSON snippet:"
-  cat <<'JSON'
-{
-  "mcpServers": {
-    "ai-pm-toolkit": {
-      "command": "ai-pm-toolkit-mcp"
-    }
-  }
-}
-JSON
-
-  local venv_bin
-  venv_bin="${MCP_ROOT}/.venv/bin/ai-pm-toolkit-mcp"
+  print_info "Connect the server to your tool:"
   print_info ""
-  print_info "If using a virtual environment not on PATH, use this command path instead:"
-  printf '{\n  "mcpServers": {\n    "ai-pm-toolkit": {\n      "command": "%s"\n    }\n  }\n}\n' "${venv_bin}"
+  print_info "Claude Code:"
+  print_info "  claude mcp add --scope user ai-pm-toolkit -- ${command_path}"
+  print_info ""
+  print_info "Codex (also used by the ChatGPT desktop app):"
+  print_info "  codex mcp add ai-pm-toolkit -- ${command_path}"
+  print_info ""
+  print_info "Claude desktop app: add this to claude_desktop_config.json"
+  print_info "(Settings > Developer > Edit Config), then restart the app:"
+  printf '{\n  "mcpServers": {\n    "ai-pm-toolkit": {\n      "command": "%s"\n    }\n  }\n}\n' "${command_path}"
 }
 
 print_next_steps() {
   print_info ""
-  print_info "Next steps:"
-  print_info "1. Paste the JSON into your Claude Code MCP config file."
-  print_info "2. Save the file and restart Claude Code."
-  print_info "3. In Claude Code, confirm the ai-pm-toolkit server appears and call list_toolkit."
+  print_info "Then ask your agent: \"List what the AI PM Toolkit offers.\""
+  print_info "It should call the list_toolkit tool and show the toolkit's skills and prompts."
 }
 
 main() {

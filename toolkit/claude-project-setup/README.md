@@ -4,20 +4,22 @@ A Claude Project is a persistent workspace where you set instructions once and t
 
 ## What you'll have at the end
 
-A Claude Project configured to:
-- Behave as a PM collaborator with specific skills loaded
-- Know your product context, your users, and your constraints without being told each session
-- Ask good questions before producing output rather than generating generic responses
-- Evaluate its own output against real user needs rather than just technical correctness
+A Claude project set up to:
+- Work as a PM collaborator, with the toolkit's skills installed
+- Know your product, your users and your constraints without being told each time
+- Ask the questions that matter, and say what it is assuming instead of giving generic answers
+- Judge its own output against real user needs, not just whether it works
+
+Using ChatGPT instead? Follow the [ChatGPT version](./chatgpt-setup/).
 
 ## What you'll need
 
 - A Claude account (free tier works, paid tier recommended for longer context)
-- A filled-in version of the context doc templates in [/context-docs/](../../context-docs/) - these are short files that describe your users and product so AI can give grounded answers
+- A filled-in version of the context doc templates in [context-docs/](../../context-docs/): short files that describe your users and product so AI can give grounded answers
 - Twenty minutes
 
 Follow the step-by-step instructions in [claude-project-guide.md](./claude-project-guide.md)
 
 ## Moving to Level 3
 
-Once your Claude Project is set up, you'll notice the quality of your sessions improving significantly. The natural next step is an AI-native editor - a tool that lets you go from a well-formed problem to a working prototype in an afternoon, not just a document. If that sounds useful, head to [/toolkit/first-ide-session/](../first-ide-session/) when you're ready.
+Once your project is set up, you will notice your sessions getting noticeably better. The natural next step is an agent app, Claude Code or Codex, which can take a well-formed problem to a working prototype in an afternoon rather than just a document. When that sounds useful, head to [toolkit/first-agent-session/](../first-agent-session/).

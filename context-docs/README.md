@@ -14,7 +14,7 @@ The fastest way to get value from context docs:
 2. Fill it in using real language: specific observations, direct quotes, things you've seen users actually do.
 3. Paste it at the start of your next agent conversation before you describe your problem.
 
-That single step will improve your agent's output more than anything else in this toolkit. The MCP server, CLI, and commands directory all exist to make this faster, but the value is in the context itself, not the delivery mechanism.
+That single step will improve your agent's output more than anything else in this toolkit. The skills, MCP server and CLI all exist to make this faster, but the value is in the context itself, not the delivery mechanism.
 
 ---
 

@@ -8,7 +8,7 @@ When an executive asks for a new feature, a high-value customer makes a request,
 
 ## What you need before starting
 - A rough idea (even a 1-sentence description).
-- A blank IDE (Cursor, Windsurf, or a Claude Code terminal) positioned in a fresh directory.
+- Claude Code or Codex, open in a new, empty project folder.
 - The `user-context.md` template nearby.
 
 ---
@@ -24,11 +24,11 @@ When an executive asks for a new feature, a high-value customer makes a request,
 1. Fill out the **[`context-docs/project-context.md`](../context-docs/project-context.md)** document.
 2. Paste the problem statement into section 1.
 3. Use the **[`prompts/problem-shaping/define-success.md`](../prompts/problem-shaping/define-success.md)** prompt to generate success metrics. Paste these into section 6.
-4. Open your IDE and ensure the appropriate `.cursorrules` or `CLAUDE.md` is in the root directory.
+4. Make sure the toolkit's `AGENTS.md` and `CLAUDE.md` (from [`agent-setup/`](../agent-setup/)) are in the project folder, and ideally the [skills](../skills/) are installed.
 
 ## Step 3: First-Pass Build (30 min)
 *Time to execute.*
-1. Go to your IDE chat/terminal. Tell the agent to read the `project-context.md` file.
+1. In Claude Code or Codex, tell the agent to read the `project-context.md` file.
 2. If you know you want the simplest, fastest test, use the **[`prompts/prototyping/first-pass-build.md`](../prompts/prototyping/first-pass-build.md)** prompt.
 3. If you aren't sure how it should work, use the **[`prompts/prototyping/parallel-approaches.md`](../prompts/prototyping/parallel-approaches.md)** prompt instead to see options, then tell the agent to build the simplest one.
 4. Wait for the agent to finish. Run the code. Play with the UI.

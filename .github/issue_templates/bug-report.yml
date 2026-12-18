@@ -40,11 +40,12 @@ body:
   - type: dropdown
     id: environment
     attributes:
-      label: Which agent/IDE were you using?
+      label: Which AI tool were you using?
       options:
+        - claude.ai or the Claude desktop app
         - Claude Code
-        - Cursor
-        - Windsurf
+        - ChatGPT
+        - Codex
         - Other
     validations:
       required: true

@@ -28,4 +28,4 @@ Finally, synthesise the **Gap in the Market**: Based on how these three approach
 Use the "Gap in the Market" section to inform your `problem-statement.md`. Look for the friction points competitors ignore and decide if fixing that friction is high leverage for your users.
 
 ## Common failure modes
-- **Agent provides generic product summaries**: The agent might give you a Wikipedia-style overview of Jira instead of focusing on the specific feature. Re-prompt: "You are being too broad. Focus ONLY on their bulk assignment UX."
+- **Agent provides generic product summaries**: The agent might give you a Wikipedia-style overview of Jira instead of focusing on the specific feature. Re-prompt: "You are being too broad. Focus only on their bulk assignment UX."

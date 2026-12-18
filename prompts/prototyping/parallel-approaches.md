@@ -13,9 +13,9 @@ Use this when the problem is clear, but the *interaction model* or technical app
 We need to solve this problem:
 [INSERT PROBLEM STATEMENT]
 
-The problem is clear, but the approach is not. Do not write the full implementation yet.
+The problem is clear, but the approach is not, so hold off on the full implementation for now.
 
-Instead, propose TWO entirely different conceptual approaches to solving this problem. The approaches must differ meaningfully in their UX paradigm or technical architecture (e.g., synchronous vs asynchronous, explicit UI vs implicit automation, dashboard vs email).
+Instead, propose two entirely different conceptual approaches to solving this problem. The approaches must differ meaningfully in their UX paradigm or technical architecture (e.g., synchronous vs asynchronous, explicit UI vs implicit automation, dashboard vs email).
 
 For each approach, provide:
 1. **The Concept**: How it works for the user.
@@ -23,7 +23,7 @@ For each approach, provide:
 3. **The Trade-off**: The biggest flaw or risk with this approach.
 4. **Time to Build**: An estimation of complexity.
 
-Do not recommend one over the other. Just present the options.
+Present the options without recommending one, because I want to weigh the trade-offs myself first.
 ```
 
 ## What to do with the output

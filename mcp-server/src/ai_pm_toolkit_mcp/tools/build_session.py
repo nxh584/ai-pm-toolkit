@@ -2,11 +2,9 @@
 
 from __future__ import annotations
 
-from .get_context import handle_get_context
+from .get_context import VALID_CONTEXT_TYPES, handle_get_context
 from .get_prompt import handle_get_prompt
 from .get_skill import handle_get_skill
-
-VALID_CONTEXT_TYPES = {"user", "product", "project"}
 
 
 async def handle_build_session(
@@ -30,7 +28,7 @@ async def handle_build_session(
         context_type = item.strip().lower()
         if context_type not in VALID_CONTEXT_TYPES:
             warnings.append(
-                f"Unsupported context type `{item}` skipped. Supported values: user, product, project."
+                f"Unsupported context type `{item}` skipped. Supported values: my, user, product, project."
             )
             continue
 

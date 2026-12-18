@@ -22,14 +22,19 @@ These follow the same structure but instruct the agent to guide a back-and-forth
 
 ---
 
-## Prompts vs. Commands
+## Prompts vs. skills
 
-- **Use prompts** when you're starting a fresh session. Paste one as your opening instruction and it sets the tone and structure for everything that follows.
-- **Use commands** (in [`commands/`](../commands/)) when a session is already running and you want to invoke a specific workflow step without restarting the conversation.
+- **Prompts** work in any AI tool. Paste one when you want a specific task done in a specific way, and edit it to fit.
+- **Skills** (in [`skills/`](../skills/)) are installed once in Claude, ChatGPT or Codex, and the AI uses them automatically when your request matches.
 
-Some prompts have direct command equivalents:
-- `problem-shaping/clarify-ambiguity.md` → [`/clarify-ambiguity`](../commands/clarify-ambiguity.md)
-- `prototyping/course-correct.md` → [`/review-output`](../commands/review-output.md) followed by [`/first-pass-build`](../commands/first-pass-build.md)
+Some prompts overlap with a skill:
+- `problem-shaping/clarify-ambiguity.md` and the [`problem-shaping`](../skills/problem-shaping/SKILL.md) skill
+- `prototyping/first-pass-build.md` and the [`prototyping`](../skills/prototyping/SKILL.md) skill
+- `evaluation/review-output.md` and the [`evaluation`](../skills/evaluation/SKILL.md) skill
+- `evaluation/ship-or-kill.md` and the [`ship-or-kill`](../skills/ship-or-kill/SKILL.md) skill
+- `research/interview-synthesis.md` and the [`user-research`](../skills/user-research/SKILL.md) skill
+
+Use the skill if you have it installed; use the prompt if you do not, or if you want to adjust the wording.
 
 ---
 

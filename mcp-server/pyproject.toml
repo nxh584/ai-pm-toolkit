@@ -1,10 +1,10 @@
 [project]
 name = "ai-pm-toolkit-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "MCP server for the AI PM Toolkit"
 requires-python = ">=3.10"
 dependencies = [
-    "mcp>=1.0.0",
+    "mcp>=1.2,<2",
 ]
 
 [project.scripts]

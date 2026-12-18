@@ -17,7 +17,7 @@ How to run this conversation:
 - Keep each question short and plain-language.
 - Wait for my answer before asking the next question.
 - Ask these areas across the first 3-4 exchanges: who is affected, how severely, what they do instead today, what's been tried, and what good would look like.
-- Do not draft the problem statement until after 3-4 exchanges.
+- Draft the problem statement once you have enough detail, usually after three or four exchanges.
 
 After those exchanges, draft a structured problem statement with these exact sections:
 1. Situation

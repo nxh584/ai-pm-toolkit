@@ -19,7 +19,7 @@ Paste a brief excerpt or summary of the output.
 ## Checklist
 
 - [ ] Follows the correct file format for this contribution type
-- [ ] Tested with a real agent session (Claude Code, Cursor, or Windsurf)
+- [ ] Tested in a real session with Claude (claude.ai, desktop app or Claude Code) or OpenAI (ChatGPT or Codex)
 - [ ] No placeholder text remaining
 - [ ] Branch named correctly (`prompt/`, `skill/`, or `workflow/` prefix)
 - [ ] Checked for duplication with existing toolkit content
