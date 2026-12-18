@@ -26,7 +26,11 @@ TOOLS: list[tuple[Tool, Handler]] = [
     (
         Tool(
             name="get_prompt",
-            description="Retrieve a prompt from the toolkit, ready to paste into an agent session.",
+            description=(
+                "Get one of the toolkit's task prompts, such as define-success or "
+                "interview-synthesis, by category and name. Use when the PM wants a "
+                "specific prompt; call list_toolkit first if you do not know the name."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -48,7 +52,12 @@ TOOLS: list[tuple[Tool, Handler]] = [
     (
         Tool(
             name="get_skill",
-            description="Retrieve a skill file to load into an agent session.",
+            description=(
+                "Get a toolkit skill (problem-shaping, context-curation, prototyping, "
+                "evaluation, ship-or-kill or user-research) and follow it for the task. "
+                "Use when the PM's request matches a skill and the skill is not already "
+                "installed in this tool."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -66,20 +75,22 @@ TOOLS: list[tuple[Tool, Handler]] = [
         Tool(
             name="get_context",
             description=(
-                "Read a user, product, or project context doc from a project directory "
-                "for session context injection."
+                "Read the PM's context doc (my, user, product or project) from their "
+                "project folder. Use before substantial product work, such as a spec or "
+                "a build, so the output reflects their real users and constraints. "
+                "Looks in context-docs/ and then the project root."
             ),
             inputSchema={
                 "type": "object",
                 "properties": {
                     "type": {
                         "type": "string",
-                        "enum": ["user", "product", "project"],
-                        "description": "Which context doc to retrieve",
+                        "enum": ["my", "user", "product", "project"],
+                        "description": "Which context doc to read. 'my' is the single doc created by the guided setup.",
                     },
                     "project_path": {
                         "type": "string",
-                        "description": "Absolute path to the project directory containing context-docs/",
+                        "description": "Absolute path to the PM's project folder",
                     },
                 },
                 "required": ["type", "project_path"],
@@ -90,7 +101,11 @@ TOOLS: list[tuple[Tool, Handler]] = [
     (
         Tool(
             name="list_toolkit",
-            description="List toolkit components with practical one-line descriptions.",
+            description=(
+                "List the toolkit's prompts, skills, workflows and templates with a "
+                "one-line description of each. Use when you need to find the right "
+                "component for the PM's task or they ask what the toolkit offers."
+            ),
             inputSchema={
                 "type": "object",
                 "properties": {
@@ -110,21 +125,22 @@ TOOLS: list[tuple[Tool, Handler]] = [
         Tool(
             name="build_session",
             description=(
-                "Assemble a complete context-rich agent opener by combining a skill, "
-                "project context docs, and a prompt."
+                "Combine a skill, the PM's context docs and a prompt into one session "
+                "brief. Use when the PM wants a complete starting brief for a focused "
+                "piece of work, or wants a brief to paste into another tool."
             ),
             inputSchema={
                 "type": "object",
                 "properties": {
                     "skill": {
                         "type": "string",
-                        "description": "Skill name to load as behavioral instructions",
+                        "description": "Skill name, for example problem-shaping",
                     },
                     "context_types": {
                         "type": "array",
                         "items": {
                             "type": "string",
-                            "enum": ["user", "product", "project"],
+                            "enum": ["my", "user", "product", "project"],
                         },
                         "description": "Which context docs to inject",
                     },
@@ -139,7 +155,7 @@ TOOLS: list[tuple[Tool, Handler]] = [
                     },
                     "project_path": {
                         "type": "string",
-                        "description": "Absolute path to the project with context-docs/",
+                        "description": "Absolute path to the PM's project folder",
                     },
                 },
                 "required": [

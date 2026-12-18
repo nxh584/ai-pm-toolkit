@@ -7,7 +7,7 @@ import asyncio
 import sys
 from typing import Any
 
-from mcp import NotificationOptions
+from mcp.server.lowlevel.server import NotificationOptions
 from mcp.server.lowlevel import Server
 from mcp.server.models import InitializationOptions
 from mcp.server.stdio import stdio_server
@@ -52,7 +52,7 @@ async def run_stdio_server() -> None:
             write_stream,
             InitializationOptions(
                 server_name="ai-pm-toolkit",
-                server_version="1.0.0",
+                server_version="1.1.0",
                 capabilities=server.get_capabilities(
                     notification_options=NotificationOptions(),
                     experimental_capabilities={},
