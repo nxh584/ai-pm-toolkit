@@ -1,85 +1,51 @@
 # My AI PM Toolkit
 
-This file contains the setup and context for [USER NAME or 'this PM']'s AI PM Toolkit. Read this entire file before responding to anything. Once read, you know what tools are available, what context you have, and how to help. When the user describes what they want to do, select the most relevant toolkit component and use it -- do not ask them to specify a prompt or skill by name.
+This file describes [PM NAME]'s AI PM Toolkit setup. Read it at the start of a session. It tells you what is set up, where their context lives, and which part of the toolkit fits which task. When they describe what they want to do, pick the right part yourself rather than asking them to name a skill or prompt.
 
 ---
 
-## Your toolkit
+## What is set up
 
-Context doc: [CONFIGURED / NOT CONFIGURED]
-Location: [FILE PATH or "paste at session start"]
-Note: Feed this to the agent at the start of any session for better output.
-
-IDE config: [CONFIGURED / NOT CONFIGURED]
-IDE: [CURSOR / CLAUDE CODE / WINDSURF / N/A]
-Note: Active automatically in this project.
-
-Slash commands: [CONFIGURED / NOT CONFIGURED]
-Available commands: [LIST or N/A]
-Note: Type /command-name in the editor to invoke.
-
-Claude Project: [CONFIGURED / NOT CONFIGURED]
-Note: Open the [PROJECT NAME] project in Claude for pre-loaded context.
-
-Prompt cards: [CONFIGURED / NOT CONFIGURED]
-Most relevant to your work: [LIST OF CARD NAMES WITH URLS]
-Note: Copy and paste into any AI tool for a structured conversation.
-
-MCP server: [CONFIGURED / NOT CONFIGURED]
-Note: Call build_session to assemble a complete session brief automatically.
+- **Tool:** [Claude / Claude Code / ChatGPT / Codex]
+- **Context doc:** [Location of my-context.md, or "paste at the start of a session"]
+- **Skills:** [Installed skills and where, or "not installed"]
+- **Project instructions:** [AGENTS.md and CLAUDE.md in the project folder, or "not set up"]
+- **Claude or ChatGPT project:** [Project name, or "not set up"]
+- **Prompt cards:** [Chosen cards with links, or "not set up"]
+- **MCP server:** [Connected to which tools, or "not set up"]
 
 ---
 
-## Your context
+## About their work
 
-Product: [FROM Q2 ANSWER]
-Primary PM work: [FROM Q3 ANSWER]
-What you want to do better: [FROM Q5 ANSWER]
-Context doc location: [FILE PATH or "not yet created"]
-
----
-
-## How to use this
-
-When the user describes a task, map it to the most relevant toolkit component using this guide:
-
-**If they want to define or sharpen a problem:**
-Use /clarify-ambiguity command or the clarify-ambiguity prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/clarify-ambiguity.md
-
-**If they want to build or prototype something:**
-Use /first-pass-build command. Read their context doc first.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/first-pass-build.md
-
-**If they want to write a PRD or spec:**
-Use the prd-draft prompt card or templates/prd.md.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prd-draft.md
-
-**If they want to synthesise user research:**
-Use the user-research-synthesis prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/user-research-synthesis.md
-
-**If they want to prioritise or make a decision:**
-Use the prioritisation-pressure-test or ship-or-kill prompt card.
-Fetch prioritisation from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prioritisation-pressure-test.md
-Fetch ship-or-kill from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/ship-or-kill.md
-
-**If they want to prep for a stakeholder conversation:**
-Use the stakeholder-prep prompt card.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/stakeholder-prep.md
-
-**If they want to run a complete session from scratch:**
-Use /build-session command or the MCP build_session tool if configured.
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/commands/build-session.md
-
-For any task not listed: fetch the full prompt library index from https://github.com/nxh584/ai-pm-toolkit/tree/main/prompts and select the most relevant component.
-
-Always read their context doc before starting any task if one is configured. Always confirm your interpretation of their request before executing.
+- **Product:** [What they are working on]
+- **Main PM work:** [What takes most of their time]
+- **Wants to get better at:** [The one thing they most want help with]
 
 ---
 
-## Re-run setup
+## Which part to use
 
-To add new components or reconfigure your setup, say: "Re-run my toolkit setup." I will fetch SETUP.md from the toolkit repo and start a fresh setup conversation.
+Read their context doc before any substantial task, because it holds what you need to know about their users and product.
 
-Fetch from: https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md
+If the skills are installed in this tool, use them directly. If not, fetch the skill from the address shown and follow it.
+
+| When they want to | Use | If the skill is not installed |
+|---|---|---|
+| Sharpen a vague problem or write a problem statement | `problem-shaping` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/problem-shaping/SKILL.md |
+| Check what context is missing before starting | `context-curation` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/context-curation/SKILL.md |
+| Build or prototype something | `prototyping` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/prototyping/SKILL.md |
+| Review output or a draft | `evaluation` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/evaluation/SKILL.md |
+| Decide whether to ship, iterate or stop | `ship-or-kill` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/ship-or-kill/SKILL.md |
+| Synthesise user research | `user-research` skill | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/skills/user-research/SKILL.md |
+| Write a PRD | PRD draft prompt card | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prd-draft.md |
+| Pressure-test a prioritisation call | Prioritisation prompt card | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/prioritisation-pressure-test.md |
+| Prepare for a stakeholder conversation | Stakeholder prep prompt card | https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/toolkit/no-code/prompt-cards/stakeholder-prep.md |
+
+For anything else, look through the prompts at https://github.com/nxh584/ai-pm-toolkit/tree/main/prompts, or call the MCP server's `list_toolkit` tool if it is connected, and use the closest match.
+
+---
+
+## Changing the setup
+
+To add or change parts of the toolkit, the PM can say "Re-run my toolkit setup". Fetch https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md and start a fresh setup conversation.
