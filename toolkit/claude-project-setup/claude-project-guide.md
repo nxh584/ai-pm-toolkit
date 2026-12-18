@@ -52,7 +52,7 @@ Do this in order:
    - What "Quality" Means Here: how your team defines good output
    - Current Known Unsolved Problems: important open issues you still need to solve
 
-From this point, every conversation in this project starts with Claude already knowing who you're building for and what the product context is. You don't need to explain it again.
+The project makes this context available in related conversations. Check that Claude has used the relevant information and update files as the product changes. Use approved material only.
 
 ## Step 4: Test your workspace
 

@@ -2,6 +2,8 @@
 
 The AI PM Toolkit MCP server makes the toolkit available as tools inside Claude and OpenAI's agent apps. Your agent can look up the right skill or prompt, read your context docs from your project folder, and assemble a complete session brief in one call.
 
+The server reads context files at paths supplied by the client. It does not execute toolkit workflows or automatically validate results. Use only approved project folders and review client permissions.
+
 The server runs on your own computer, so it is for technical users for now. If you would rather not run anything locally, install the [skills](../skills/) directly: they give you most of the same benefit.
 
 ---

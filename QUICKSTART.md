@@ -42,7 +42,7 @@ This is the most important step. Without context, AI fills the gaps with plausib
 - Use real, specific observations. "She checks Slack on her phone before opening her laptop" is useful. "She is a busy professional who values efficiency" is not.
 - Include direct quotes where you have them.
 - Note what users do not do or do not know. Constraints matter as much as goals.
-- Three to five solid observations make a real difference.
+- Three to five solid observations make a useful start. Use only material approved for your AI environment; preserve source references and distinguish observations from assumptions.
 
 3. Paste it at the start of your conversation, or save it in your project folder if you are using Claude Code or Codex, with:
 

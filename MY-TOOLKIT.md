@@ -46,6 +46,10 @@ For anything else, look through the prompts at https://github.com/nxh584/ai-pm-t
 
 ---
 
+## Maintaining context
+
+Review context when goals, evidence or constraints change. Keep approved work information in its authorised environment; store reusable methods separately where permitted. Check that the AI actually used the relevant evidence before acting. Record pending setup steps and the toolkit version or date reviewed.
+
 ## Changing the setup
 
 To add or change parts of the toolkit, the PM can say "Re-run my toolkit setup". Fetch https://raw.githubusercontent.com/nxh584/ai-pm-toolkit/main/SETUP.md and start a fresh setup conversation.
